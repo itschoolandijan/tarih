@@ -1,0 +1,1816 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANCIENT WORLD — Qadimgi Dunyo va Sivilizatsiyalar Ensiklopediyasi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel (Classical Antiquity), Lora (Editorial Serif), Plus Jakarta Sans (Clean UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Cinzel', 'serif'],
+                        serif: ['Lora', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        gold: {
+                            300: '#F3E5AB',
+                            400: '#E5C158',
+                            500: '#D4AF37',
+                            600: '#B59020',
+                            700: '#8E6F14',
+                        },
+                        obsidian: {
+                            800: '#161412',
+                            900: '#0F0D0B',
+                            950: '#090807',
+                        },
+                        parchment: {
+                            50: '#FDFBF7',
+                            100: '#F7F2E7',
+                            200: '#EDE3D0',
+                            300: '#DFD0B5',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(212, 175, 55, 0.35);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(212, 175, 55, 0.7);
+        }
+        .glass-nav {
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        .civ-artwork-wrapper svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+            transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .civ-card:hover .civ-artwork-wrapper svg {
+            transform: scale(1.05);
+        }
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #D4AF37;
+            border: 2px solid #090807;
+            cursor: pointer;
+            margin-top: -7px;
+            box-shadow: 0 2px 8px rgba(212, 175, 55, 0.6);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            background: rgba(212, 175, 55, 0.28);
+            border-radius: 9999px;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-parchment-50 text-stone-900 dark:bg-obsidian-950 dark:text-stone-100 transition-colors duration-300 antialiased selection:bg-gold-500 selection:text-obsidian-950">
+
+    <!-- STICKY MUSEUM HEADER -->
+    <header class="sticky top-0 z-40 glass-nav bg-parchment-50/90 dark:bg-obsidian-950/90 border-b border-stone-200/80 dark:border-stone-800/80 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-2">
+                <!-- Brand Emblem -->
+                <a href="#" onclick="resetFilters(); return false;" class="flex items-center gap-3 group shrink-0">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-gold-400 via-gold-500 to-amber-700 flex items-center justify-center text-obsidian-950 shadow-lg shadow-gold-500/25 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-landmark-dome text-lg sm:text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-lg sm:text-2xl tracking-wider bg-gradient-to-r from-stone-900 via-amber-700 to-stone-800 dark:from-gold-300 dark:via-gold-500 dark:to-amber-200 bg-clip-text text-transparent">ANCIENT WORLD</span>
+                        <span class="hidden sm:block text-[10px] uppercase tracking-[0.22em] text-stone-500 dark:text-stone-400 font-semibold -mt-1" data-i18n="subtitle">Qadimgi Sivilizatsiyalar Atlasi</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Quick Search -->
+                <div class="hidden lg:flex flex-1 max-w-md mx-4">
+                    <div class="relative w-full">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gold-600 dark:text-gold-400 text-sm"></i>
+                        <input type="text" id="desktopSearch" oninput="syncSearch(this.value)" placeholder="Misr, So'g'diyona, Rim, Bobil..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-parchment-100 dark:bg-obsidian-800 border border-stone-300/70 dark:border-stone-700/80 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500 transition-all">
+                    </div>
+                </div>
+
+                <!-- Right Controls: Quiz, Compare, Languages (OZB/RUS/ENG), Theme (Kun/Tun) -->
+                <div class="flex items-center gap-1.5 sm:gap-2.5">
+                    <!-- History Quiz Button -->
+                    <button onclick="openQuizModal()" class="flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 dark:bg-gold-500/15 dark:hover:bg-gold-500/25 text-amber-800 dark:text-gold-300 border border-gold-500/30 text-xs font-bold transition-all" title="Tarixiy Viktorina">
+                        <i class="fa-solid fa-scroll text-gold-600 dark:text-gold-400"></i>
+                        <span class="hidden md:inline" data-i18n="quizBtn">Viktorina</span>
+                    </button>
+
+                    <!-- Compare Civilizations Button -->
+                    <button onclick="openCompareModal()" class="relative flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl bg-parchment-200/80 hover:bg-parchment-300 dark:bg-obsidian-800 dark:hover:bg-stone-800 text-stone-800 dark:text-stone-200 border border-stone-300/60 dark:border-stone-700 text-xs font-bold transition-all">
+                        <i class="fa-solid fa-scale-balanced text-gold-600 dark:text-gold-400"></i>
+                        <span class="hidden sm:inline" data-i18n="compareBtn">Taqqoslash</span>
+                        <span id="compareBadge" class="px-1.5 py-0.5 rounded-md bg-gold-500 text-obsidian-950 text-[11px] font-extrabold">0/3</span>
+                    </button>
+
+                    <!-- 3-Language Switcher (OZB / RUS / ENG) -->
+                    <div class="flex items-center bg-parchment-200/80 dark:bg-obsidian-800 p-1 rounded-xl border border-stone-300/70 dark:border-stone-700/80">
+                        <button onclick="setLanguage('uz')" id="btn-lang-uz" class="px-2 sm:px-2.5 py-1 rounded-lg text-xs font-extrabold transition-all bg-gold-500 text-obsidian-950 shadow-sm">OZB</button>
+                        <button onclick="setLanguage('ru')" id="btn-lang-ru" class="px-2 sm:px-2.5 py-1 rounded-lg text-xs font-extrabold transition-all text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-white">RUS</button>
+                        <button onclick="setLanguage('en')" id="btn-lang-en" class="px-2 sm:px-2.5 py-1 rounded-lg text-xs font-extrabold transition-all text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-white">ENG</button>
+                    </div>
+
+                    <!-- Day / Night Toggle (Kun / Tun) -->
+                    <button onclick="toggleTheme()" id="themeBtn" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-stone-900 text-gold-300 dark:bg-gold-500/20 dark:text-gold-300 border border-gold-500/30 text-xs font-bold transition-all" aria-label="Theme Switcher">
+                        <i id="themeIcon" class="fa-solid fa-moon text-sm"></i>
+                        <span id="themeText" class="hidden lg:inline">Tun</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION WITH ORIGINAL ARTWORK -->
+    <section class="relative overflow-hidden border-b border-stone-200 dark:border-stone-800/80 bg-gradient-to-b from-parchment-100 to-parchment-50 dark:from-obsidian-900 dark:to-obsidian-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                <!-- Left Narrative -->
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/15 border border-gold-500/30 text-amber-800 dark:text-gold-300 text-xs font-bold tracking-wider uppercase">
+                        <i class="fa-solid fa-compass text-gold-500"></i>
+                        <span data-i18n="heroBadge">100% ORIGINAL MUZEY ILLYUSTRATSIYALARI VA TARIXIY ARXIV</span>
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[54px] leading-[1.12] tracking-tight text-stone-900 dark:text-white" data-i18n="heroTitle">
+                        Insoniyat tamadduni va <span class="text-gold-600 dark:text-gold-400">qadimgi sivilizatsiyalar</span> xazinasi
+                    </h1>
+
+                    <p class="font-serif text-base sm:text-lg text-stone-600 dark:text-stone-300 max-w-2xl leading-relaxed" data-i18n="heroDesc">
+                        Qadimgi Misr ehromlaridan tortib So'g'diyona va Baqtriya shaharlarigacha, Bobil osma bog'laridan Rim imperiyasi va Maya tamaddunigacha — barcha buyuk sivilizatsiyalar tarixi, kashfiyotlari va original san'at asarlari.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <a href="#atlasSection" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-gold-500 to-amber-600 hover:from-gold-400 hover:to-amber-500 text-obsidian-950 font-extrabold text-sm shadow-lg shadow-gold-500/25 transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-monument"></i>
+                            <span data-i18n="exploreCta">Sivilizatsiyalarni o'rganish</span>
+                        </a>
+                        <button onclick="openQuizModal()" class="px-5 py-3.5 rounded-xl bg-white dark:bg-obsidian-800 hover:bg-parchment-200 dark:hover:bg-stone-800 border border-stone-300 dark:border-stone-700 text-stone-800 dark:text-stone-200 font-bold text-sm transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-award text-gold-500"></i>
+                            <span data-i18n="startQuizCta">Bilimingizni sinang</span>
+                        </button>
+                    </div>
+
+                    <!-- Museum Metrics -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-stone-200/80 dark:border-stone-800 max-w-lg">
+                        <div>
+                            <div class="font-display font-extrabold text-2xl sm:text-3xl text-stone-900 dark:text-white">5,000+</div>
+                            <div class="text-xs text-stone-500 dark:text-stone-400 font-medium" data-i18n="statYears">Yillik tarixiy davr</div>
+                        </div>
+                        <div>
+                            <div class="font-display font-extrabold text-2xl sm:text-3xl text-gold-600 dark:text-gold-400">12</div>
+                            <div class="text-xs text-stone-500 dark:text-stone-400 font-medium" data-i18n="statCivs">Buyuk sivilizatsiya</div>
+                        </div>
+                        <div>
+                            <div class="font-display font-extrabold text-2xl sm:text-3xl text-emerald-700 dark:text-emerald-400">100%</div>
+                            <div class="text-xs text-stone-500 dark:text-stone-400 font-medium" data-i18n="statOriginal">Original tasvirlar</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Featured Museum Plate (Original Procedural SVG Illustration) -->
+                <div class="lg:col-span-5">
+                    <div onclick="openCivModal('egypt')" class="cursor-pointer group rounded-3xl overflow-hidden bg-white dark:bg-obsidian-800 border border-gold-500/30 shadow-2xl transition-all hover:-translate-y-1">
+                        <div class="relative h-64 sm:h-72 civ-artwork-wrapper overflow-hidden" id="heroFeaturedSvg">
+                            <!-- Original SVG inserted on load -->
+                        </div>
+                        <div class="p-5 bg-white dark:bg-obsidian-800 border-t border-stone-200 dark:border-stone-700/80">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-xs font-extrabold uppercase tracking-widest text-gold-600 dark:text-gold-400">3150 BCE — 30 BCE</span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-gold-500/15 text-amber-800 dark:text-gold-300 text-[11px] font-bold" data-i18n="featuredTag">Muzey eksponati</span>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-stone-900 dark:text-white group-hover:text-gold-600 dark:group-hover:text-gold-400 transition-colors" id="heroFeaturedTitle">Qadimgi Misr Sivilizatsiyasi</h3>
+                            <p class="text-xs text-stone-500 dark:text-stone-400 mt-1" id="heroFeaturedSub">Giza ehromlari, Nil vodiysi va Fir'avnlar saltanati</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REGION FILTER BAR -->
+    <section class="bg-parchment-100/80 dark:bg-obsidian-900 border-b border-stone-200 dark:border-stone-800 py-3.5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar" id="regionPills">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN ATLAS & TIMELINE SECTION -->
+    <main id="atlasSection" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        <!-- Mobile Search -->
+        <div class="lg:hidden mb-5">
+            <div class="relative">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gold-600 dark:text-gold-400 text-sm"></i>
+                <input type="text" id="mobileSearch" oninput="syncSearch(this.value)" placeholder="Sivilizatsiya, hukmdor yoki yodgorlik qidirish..." class="w-full pl-10 pr-4 py-3 rounded-xl bg-white dark:bg-obsidian-800 border border-stone-300 dark:border-stone-700 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500">
+            </div>
+        </div>
+
+        <!-- Interactive Historical Timeline & Era Controls -->
+        <div class="bg-white dark:bg-obsidian-800/95 rounded-2xl p-4 sm:p-6 border border-stone-200 dark:border-stone-800 shadow-sm mb-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+                <!-- Timeline Slider -->
+                <div class="md:col-span-6">
+                    <div class="flex items-center justify-between text-xs font-bold mb-2">
+                        <span class="text-stone-500 dark:text-stone-400 uppercase tracking-wider" data-i18n="timelineLabel">Tarixiy davr chegarasi (gacha):</span>
+                        <span id="timelineDisplay" class="px-2.5 py-0.5 rounded-md bg-gold-500/20 text-amber-800 dark:text-gold-300 font-display font-extrabold">1500 CE</span>
+                    </div>
+                    <input type="range" id="timelineSlider" min="-3500" max="1500" step="100" value="1500" oninput="updateTimeline(this.value)" class="w-full">
+                    <div class="flex justify-between text-[10px] text-stone-400 font-semibold mt-1">
+                        <span>3500 BCE</span>
+                        <span>2000 BCE</span>
+                        <span>500 BCE</span>
+                        <span>500 CE</span>
+                        <span>1500 CE</span>
+                    </div>
+                </div>
+
+                <!-- Sort Selector -->
+                <div class="md:col-span-4">
+                    <label class="block text-xs font-bold text-stone-500 dark:text-stone-400 uppercase tracking-wider mb-1.5" data-i18n="sortLabel">Saralash tartibi</label>
+                    <select id="sortSelect" onchange="renderGrid()" class="w-full px-3.5 py-2.5 rounded-xl bg-parchment-50 dark:bg-obsidian-900 border border-stone-300 dark:border-stone-700 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-gold-500">
+                        <option value="oldest" data-i18n="sortOldest">Eng qadimgi davrdan boshlab</option>
+                        <option value="newest" data-i18n="sortNewest">Yangi davrdan qadimgiga</option>
+                        <option value="alpha" data-i18n="sortAlpha">Alifbo bo'yicha (A-Z)</option>
+                    </select>
+                </div>
+
+                <!-- Reset Button -->
+                <div class="md:col-span-2 flex md:items-end md:h-full">
+                    <button onclick="resetFilters()" class="w-full py-2.5 px-4 rounded-xl bg-parchment-200 hover:bg-parchment-300 dark:bg-stone-800 dark:hover:bg-stone-700 text-stone-800 dark:text-stone-200 text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        <span data-i18n="resetBtn">Tozalash</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Header -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <div class="flex items-center gap-3">
+                <h2 class="font-display font-bold text-xl sm:text-2xl text-stone-900 dark:text-white" data-i18n="catalogHeading">Qadimgi Sivilizatsiyalar Katalogi</h2>
+                <span id="civCountBadge" class="px-3 py-1 rounded-full bg-gold-500/15 text-amber-800 dark:text-gold-300 text-xs font-extrabold">12</span>
+            </div>
+        </div>
+
+        <!-- Civilizations Grid -->
+        <div id="civGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+            <!-- Cards rendered via JS with 100% original SVG art -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden text-center py-16 bg-white dark:bg-obsidian-800 rounded-3xl border border-stone-200 dark:border-stone-800">
+            <i class="fa-solid fa-hourglass-end text-4xl text-gold-500 mb-3"></i>
+            <h3 class="font-display font-bold text-lg text-stone-900 dark:text-white mb-1" data-i18n="noResults">Ma'lumot topilmadi</h3>
+            <p class="text-sm text-stone-500 dark:text-stone-400 mb-4" data-i18n="noResultsSub">Qidiruv so'zini yoki vaqt shkalasini o'zgartirib ko'ring.</p>
+            <button onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-gold-500 text-obsidian-950 font-bold text-sm" data-i18n="resetBtn">Tozalash</button>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-parchment-100 dark:bg-obsidian-900 border-t border-stone-200 dark:border-stone-800 py-10 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-gold-500 flex items-center justify-center text-obsidian-950">
+                    <i class="fa-solid fa-landmark-dome text-sm"></i>
+                </div>
+                <span class="font-display font-extrabold text-lg text-stone-900 dark:text-white">ANCIENT WORLD</span>
+            </div>
+            <p class="text-xs sm:text-sm text-stone-500 dark:text-stone-400 text-center" data-i18n="footerCopy">
+                © 2026 ANCIENT WORLD Historical Encyclopedia. Barcha tasvirlar 100% original mualliflik illyustratsiyalari hisoblanadi.
+            </p>
+            <div class="text-xs font-extrabold px-3 py-1 rounded-lg bg-gold-500/15 text-amber-800 dark:text-gold-300">
+                OZB • RUS • ENG
+            </div>
+        </div>
+    </footer>
+
+    <!-- CIVILIZATION DOSSIER MODAL -->
+    <div id="civModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-black/80 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center">
+        <div class="relative w-full max-w-4xl bg-parchment-50 dark:bg-obsidian-900 rounded-3xl border border-gold-500/40 shadow-2xl overflow-hidden my-auto">
+            <button onclick="closeCivModal()" class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-black/70 hover:bg-black text-white flex items-center justify-center backdrop-blur-md transition-all">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div id="civModalBody"></div>
+        </div>
+    </div>
+
+    <!-- COMPARE MODAL -->
+    <div id="compareModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-black/80 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center">
+        <div class="relative w-full max-w-5xl bg-parchment-50 dark:bg-obsidian-900 rounded-3xl border border-gold-500/40 shadow-2xl overflow-hidden my-auto p-5 sm:p-8">
+            <div class="flex items-center justify-between pb-4 mb-6 border-b border-stone-200 dark:border-stone-800">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gold-500/20 text-gold-600 dark:text-gold-400 flex items-center justify-center">
+                        <i class="fa-solid fa-scale-balanced text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-xl text-stone-900 dark:text-white" data-i18n="compareTitle">Sivilizatsiyalarni Taqqoslash</h3>
+                        <p class="text-xs text-stone-500 dark:text-stone-400" data-i18n="compareSub">3 tagacha sivilizatsiyaning yozuvi, davri va kashfiyotlarini solishtiring</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="clearCompare()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-500/15 text-rose-600 dark:text-rose-400" data-i18n="resetBtn">Tozalash</button>
+                    <button onclick="closeCompareModal()" class="w-9 h-9 rounded-full bg-stone-200 dark:bg-stone-800 text-stone-700 dark:text-stone-300 flex items-center justify-center">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+            <div id="compareModalBody" class="overflow-x-auto"></div>
+        </div>
+    </div>
+
+    <!-- HISTORY QUIZ MODAL -->
+    <div id="quizModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-black/80 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center">
+        <div class="relative w-full max-w-xl bg-parchment-50 dark:bg-obsidian-900 rounded-3xl border border-gold-500/40 shadow-2xl p-6 sm:p-8 my-auto">
+            <div class="flex items-center justify-between pb-4 mb-5 border-b border-stone-200 dark:border-stone-800">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-scroll text-gold-500 text-xl"></i>
+                    <h3 class="font-display font-bold text-xl text-stone-900 dark:text-white" data-i18n="quizTitle">Tarixiy Viktorina</h3>
+                </div>
+                <button onclick="closeQuizModal()" class="w-9 h-9 rounded-full bg-stone-200 dark:bg-stone-800 text-stone-700 dark:text-stone-300 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="quizBody"></div>
+        </div>
+    </div>
+
+    <!-- Toast Message -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="px-4 py-3 rounded-xl bg-stone-900 dark:bg-gold-500 text-gold-300 dark:text-obsidian-950 shadow-xl font-bold text-xs sm:text-sm flex items-center gap-2">
+            <i class="fa-solid fa-circle-check"></i>
+            <span id="toastText">Bajarildi</span>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // 1. 100% ORIGINAL CUSTOM VECTOR ARTWORKS (MUSEUM ILLUSTRATIONS)
+        // ============================================================
+        function getOriginalArtwork(key) {
+            const artworks = {
+                egypt: `
+                    <svg viewBox="0 0 800 460" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="egyptSky" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#1E1B4B"/>
+                                <stop offset="45%" stop-color="#B45309"/>
+                                <stop offset="85%" stop-color="#F59E0B"/>
+                                <stop offset="100%" stop-color="#FDE68A"/>
+                            </linearGradient>
+                            <radialGradient id="egyptSun" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#FFFBEB"/>
+                                <stop offset="60%" stop-color="#FCD34D"/>
+                                <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+                            </radialGradient>
+                        </defs>
+                        <rect width="800" height="460" fill="url(#egyptSky)"/>
+                        <circle cx="580" cy="175" r="110" fill="url(#egyptSun)"/>
+                        <circle cx="580" cy="175" r="46" fill="#FEF3C7"/>
+                        <!-- Stars -->
+                        <circle cx="120" cy="60" r="2" fill="#FEF3C7" opacity="0.8"/>
+                        <circle cx="240" cy="40" r="1.5" fill="#FEF3C7" opacity="0.7"/>
+                        <circle cx="390" cy="75" r="2" fill="#FEF3C7" opacity="0.6"/>
+                        <!-- Great Pyramid of Khufu -->
+                        <polygon points="160,350 370,130 560,350" fill="#D97706"/>
+                        <polygon points="370,130 560,350 430,350" fill="#92400E"/>
+                        <!-- Second Pyramid -->
+                        <polygon points="440,350 610,175 760,350" fill="#B45309"/>
+                        <polygon points="610,175 760,350 660,350" fill="#78350F"/>
+                        <!-- Third Pyramid -->
+                        <polygon points="40,350 155,235 265,350" fill="#F59E0B"/>
+                        <polygon points="155,235 265,350 190,350" fill="#B45309"/>
+                        <!-- Desert Dunes & Nile Reflection -->
+                        <path d="M0,345 Q220,320 450,348 T800,340 L800,460 L0,460 Z" fill="#78350F"/>
+                        <path d="M0,375 Q300,355 540,382 T800,370 L800,460 L0,460 Z" fill="#451A03"/>
+                        <!-- Sphinx Silhouette -->
+                        <path d="M295,355 L340,355 L345,332 Q352,320 362,330 L368,345 L395,348 L398,358 L292,358 Z" fill="#291202"/>
+                    </svg>`,
+
+                central_asia: `
+                    <svg viewBox="0 0 800 460" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="samarkandSky" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#0C4A6E"/>
+                                <stop offset="55%" stop-color="#0284C7"/>
+                                <stop offset="100%" stop-color="#BAE6FD"/>
+                            </linearGradient>
+                            <linearGradient id="turquoiseDome" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#2DD4BF"/>
+                                <stop offset="50%" stop-color="#0D9488"/>
+                                <stop offset="100%" stop-color="#115E59"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="800" height="460" fill="url(#samarkandSky)"/>
+                        <!-- Crescent Moon & Star -->
+                        <circle cx="670" cy="80" r="24" fill="#FDE68A"/>
+                        <circle cx="680" cy="74" r="21" fill="#0C4A6E"/>
+                        <!-- Left & Right Minarets -->
+                        <rect x="135" y="130" width="28" height="230" fill="#D97706"/>
+                        <rect x="131" y="122" width="36" height="12" rx="3" fill="#0D9488"/>
+                        <polygon points="135,122 149,95 163,122" fill="#F59E0B"/>
+                        <rect x="637" y="130" width="28" height="230" fill="#D97706"/>
+                        <rect x="633" y="122" width="36" height="12" rx="3" fill="#0D9488"/>
+                        <polygon points="637,122 651,95 665,122" fill="#F59E0B"/>
+                        <!-- Ribbed Turquoise Dome -->
+                        <path d="M295,210 C295,125 505,125 505,210 Z" fill="url(#turquoiseDome)"/>
+                        <polygon points="397,112 400,90 403,112" fill="#FBBF24"/>
+                        <!-- Main Pishtaq Portal -->
+                        <rect x="210" y="200" width="380" height="160" fill="#B45309"/>
+                        <rect x="222" y="212" width="356" height="148" fill="#1E3A8A" stroke="#FBBF24" stroke-width="3"/>
+                        <!-- Pointed Islamic Arch -->
+                        <path d="M310,360 L310,275 Q400,205 490,275 L490,360 Z" fill="#0F172A" stroke="#2DD4BF" stroke-width="4"/>
+                        <!-- Side Niches -->
+                        <path d="M240,360 L240,295 Q265,265 290,295 L290,360 Z" fill="#172554" stroke="#FBBF24" stroke-width="2"/>
+                        <path d="M510,360 L510,295 Q535,265 560,295 L560,360 Z" fill="#172554" stroke="#FBBF24" stroke-width="2"/>
+                        <!-- Registan Plaza Courtyard -->
+                        <rect x="0" y="360" width="800" height="100" fill="#E7E5E4"/>
+                        <path d="M200,360 L600,360 L720,460 L80,460 Z" fill="#D6D3D1"/>
+                    </svg>`,
+
+                greece: `
+                    <svg viewBox="0 0 800 460" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="greeceSky" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#1D4ED8"/>
+                                <stop offset="60%" stop-color="#60A5FA"/>
+                                <stop offset="100%" stop-color="#EFF6FF"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="800" height="460" fill="url(#greeceSky)"/>
+                        <!-- Aegean Sea Horizon -->
+                        <rect x="0" y="310" width="800" height="150" fill="#1E40AF"/>
+                        <!-- Acropolis Hill -->
+                        <path d="M90,460 L150,335 L650,335 L720,460 Z" fill="#57534E"/>
+                        <!-- Parthenon Stylobate Steps -->
+                        <rect x="180" y="318" width="440" height="17" fill="#E7E5E4"/>
+                        <rect x="192" y="305" width="416" height="13" fill="#F5F5F4"/>
+                        <!-- 8 Doric Columns -->
+                        <g fill="#FAFAF9" stroke="#D6D3D1" stroke-width="1.5">
+                            <rect x="208" y="185" width="22" height="120"/>
+                            <rect x="256" y="185" width="22" height="120"/>
+                            <rect x="304" y="185" width="22" height="120"/>
+                            <rect x="352" y="185" width="22" height="120"/>
+                            <rect x="400" y="185" width="22" height="120"/>
+                            <rect x="448" y="185" width="22" height="120"/>
+                            <rect x="496" y="185" width="22" height="120"/>
+                            <rect x="544" y="185" width="22" height="120"/>
+                        </g>
+                        <!-- Entablature & Pediment -->
+                        <rect x="195" y="162" width="410" height="23" fill="#E7E5E4"/>
+                        <polygon points="180,162 400,98 620,162" fill="#F5F5F4" stroke="#D6D3D1" stroke-width="3"/>
+                        <polygon points="215,155 400,108 585,155" fill="#D97706" opacity="0.85"/>
+                    </svg>`,
+
+                rome: `
+                    <svg viewBox="0 0 800 460" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="romeSky" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#450A0A"/>
+                                <stop offset="50%" stop-color="#991B1B"/>
+                                <stop offset="100%" stop-color="#F59E0B"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="800" height="460" fill="url(#romeSky)"/>
+                        <!-- Colosseum Structure -->
+                        <path d="M130,365 L130,145 Q280,120 430,145 L430,195 Q550,205 670,245 L670,365 Z" fill="#D6C7B2"/>
+                        <!-- Tier 1 Arches -->
+                        <g fill="#292524">
+                            <rect x="160" y="295" width="32" height="70" rx="16"/>
+                            <rect x="215" y="295" width="32" height="70" rx="16"/>
+                            <rect x="270" y="295" width="32" height="70" rx="16"/>
+                            <rect x="325" y="295" width="32" height="70" rx="16"/>
+                            <rect x="380" y="295" width="32" height="70" rx="16"/>
+                            <rect x="435" y="295" width="32" height="70" rx="16"/>
+                            <rect x="490" y="295" width="32" height="70" rx="16"/>
+                            <rect x="545" y="295" width="32" height="70" rx="16"/>
+                            <rect x="600" y="295" width="32" height="70" rx="16"/>
+                        </g>
+                        <!-- Tier 2 Arches -->
+                        <g fill="#292524">
+                            <rect x="160" y="218" width="32" height="58" rx="16"/>
+                            <rect x="215" y="218" width="32" height="58" rx="16"/>
+                            <rect x="270" y="218" width="32" height="58" rx="16"/>
+                            <rect x="325" y="218" width="32" height="58" rx="16"/>
+                            <rect x="380" y="218" width="32" height="58" rx="16"/>
+                            <rect x="435" y="225" width="32" height="51" rx="16"/>
+                        </g>
+                        <!-- Tier 3 Arches -->
+                        <g fill="#292524">
+                            <rect x="160" y="152" width="32" height="48" rx="16"/>
+                            <rect x="215" y="152" width="32" height="48" rx="16"/>
+                            <rect x="270" y="152" width="32" height="48" rx="16"/>
+                            <rect x="325" y="152" width="32" height="48" rx="16"/>
+                            <rect x="380" y="152" width="32" height="48" rx="16"/>
+                        </g>
+                        <rect x="0" y="365" width="800" height="95" fill="#1C1917"/>
+                    </svg>`,
+
+                mesopotamia: `
+                    <svg viewBox="0 0 800 460" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="mesoSky" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#1E1B4B"/>
+                                <stop offset="60%" stop-color="#312E81"/>
+                                <stop offset="100%" stop-color="#D97706"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="800" height="460" fill="url(#mesoSky)"/>
+                        <!-- Ishtar Gate Blue Lapis Lazuli -->
+                        <rect x="230" y="130" width="340" height="230" fill="#1D4ED8" stroke="#FBBF24" stroke-width="4"/>
+                        <!-- Battlements -->
+                        <rect x="220" y="112" width="360" height="18" fill="#F59E0B"/>
+                        <!-- Central Archway -->
+                        <path d="M335,360 L335,235 Q400,175 465,235 L465,360 Z" fill="#0F172A" stroke="#FBBF24" stroke-width="5"/>
+                        <!-- Golden Bull & Dragon Reliefs -->
+                        <circle cx="280" cy="210" r="16" fill="#FBBF24" opacity="0.9"/>
+                        <circle cx="280" cy="285" r="16" fill="#FBBF24" opacity="0.9"/>
+                        <circle cx="520" cy="210" r="16" fill="#FBBF24" opacity="0.9"/>
+                        <circle cx="520" cy="285" r="16" fill="#FBBF24" opacity="0.9"/>
+                        <!-- Hanging Gardens Foliage -->
+                        <path d="M120,250 Q175,210 230,245 L230,360 L120,360 Z" fill="#15803D"/>
+                        <path d="M570,245 Q625,210 680,250 L680,360 L570,360 Z" fill="#166534"/>
+                        <rect x="0" y="360" width="800" height="100" fill="#92400E"/>
+                    </svg>`,
+
+                china: `
+                    <svg viewBox="0 0 800 460" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="chinaSky" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#991B1B"/>
+                                <stop offset="55%" stop-color="#F97316"/>
+                                <stop offset="100%" stop-color="#FEF3C7"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="800" height="460" fill="url(#chinaSky)"/>
+                        <circle cx="620" cy="130" r="55" fill="#FEF08A"/>
+                        <!-- Misty Mountains -->
+                        <polygon points="0,330 180,150 380,330" fill="#065F46"/>
+                        <polygon points="260,350 490,120 740,350" fill="#064E3B"/>
+                        <polygon points="520,360 700,170 800,290 800,360" fill="#022C22"/>
+                        <!-- Great Wall Winding Path -->
+                        <path d="M60,390 Q240,310 380,260 T640,180" fill="none" stroke="#D6D3D1" stroke-width="26"/>
+                        <path d="M60,390 Q240,310 380,260 T640,180" fill="none" stroke="#57534E" stroke-width="18" stroke-dasharray="14 10"/>
+                        <!-- Watchtower -->
+                        <rect x="345" y="205" width="66" height="58" fill="#78716C"/>
+                        <path d="M330,205 Q378,185 426,205 L415,185 Q378,172 341,185 Z" fill="#991B1B"/>
+                        <rect x="0" y="360" width="800" height="100" fill="#022C22"/>
+                    </svg>`,
+
+                maya: `
+                    <svg viewBox="0 0 800 460" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="mayaSky" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#064E3B"/>
+                                <stop offset="55%" stop-color="#059669"/>
+                                <stop offset="100%" stop-color="#A7F3D0"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="800" height="460" fill="url(#mayaSky)"/>
+                        <!-- Jungle Canopy -->
+                        <circle cx="90" cy="340" r="85" fill="#065F46"/>
+                        <circle cx="710" cy="340" r="95" fill="#065F46"/>
+                        <!-- El Castillo Stepped Pyramid (Chichen Itza) -->
+                        <rect x="170" y="325" width="460" height="35" fill="#A8A29E"/>
+                        <rect x="200" y="290" width="400" height="35" fill="#78716C"/>
+                        <rect x="230" y="255" width="340" height="35" fill="#A8A29E"/>
+                        <rect x="260" y="220" width="280" height="35" fill="#78716C"/>
+                        <rect x="290" y="185" width="220" height="35" fill="#A8A29E"/>
+                        <!-- Top Temple Sanctuary -->
+                        <rect x="340" y="135" width="120" height="50" fill="#57534E"/>
+                        <rect x="382" y="152" width="36" height="33" fill="#1C1917"/>
+                        <!-- Central Staircase -->
+                        <polygon points="355,360 375,185 425,185 445,360" fill="#D6D3D1"/>
+                        <rect x="0" y="360" width="800" height="100" fill="#022C22"/>
+                    </svg>`,
+
+                persia: `
+                    <svg viewBox="0 0 800 460" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="persiaSky" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#311042"/>
+                                <stop offset="60%" stop-color="#7E22CE"/>
+                                <stop offset="100%" stop-color="#F59E0B"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="800" height="460" fill="url(#persiaSky)"/>
+                        <!-- Persepolis Terrace -->
+                        <rect x="130" y="325" width="540" height="38" fill="#57534E"/>
+                        <!-- Tall Fluted Columns -->
+                        <g fill="#E7E5E4">
+                            <rect x="190" y="145" width="24" height="180"/>
+                            <rect x="285" y="145" width="24" height="180"/>
+                            <rect x="388" y="145" width="24" height="180"/>
+                            <rect x="490" y="145" width="24" height="180"/>
+                            <rect x="585" y="145" width="24" height="180"/>
+                        </g>
+                        <!-- Double-Bull Capitals -->
+                        <g fill="#FBBF24">
+                            <rect x="178" y="130" width="48" height="16" rx="4"/>
+                            <rect x="273" y="130" width="48" height="16" rx="4"/>
+                            <rect x="376" y="130" width="48" height="16" rx="4"/>
+                            <rect x="478" y="130" width="48" height="16" rx="4"/>
+                            <rect x="573" y="130" width="48" height="16" rx="4"/>
+                        </g>
+                        <!-- Faravahar Sun Emblem -->
+                        <circle cx="400" cy="78" r="22" fill="#FBBF24"/>
+                        <polygon points="315,78 375,70 375,88" fill="#FBBF24"/>
+                        <polygon points="485,78 425,70 425,88" fill="#FBBF24"/>
+                        <rect x="0" y="363" width="800" height="97" fill="#292524"/>
+                    </svg>`,
+
+                india: `
+                    <svg viewBox="0 0 800 460" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="indiaSky" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#7C2D12"/>
+                                <stop offset="55%" stop-color="#EA580C"/>
+                                <stop offset="100%" stop-color="#FED7AA"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="800" height="460" fill="url(#indiaSky)"/>
+                        <!-- Indus Brick Citadel & Stupa -->
+                        <rect x="140" y="315" width="520" height="45" fill="#9A3412"/>
+                        <path d="M250,315 C250,185 550,185 550,315 Z" fill="#C2410C"/>
+                        <!-- Harmika & Umbrella Spire -->
+                        <rect x="370" y="165" width="60" height="24" fill="#FBBF24"/>
+                        <line x1="400" y1="120" x2="400" y2="165" stroke="#FBBF24" stroke-width="5"/>
+                        <ellipse cx="400" cy="135" rx="28" ry="6" fill="#FDE68A"/>
+                        <ellipse cx="400" cy="148" rx="20" ry="5" fill="#FDE68A"/>
+                        <!-- Torana Gateway -->
+                        <rect x="355" y="255" width="14" height="60" fill="#FBBF24"/>
+                        <rect x="431" y="255" width="14" height="60" fill="#FBBF24"/>
+                        <rect x="340" y="248" width="120" height="10" fill="#F59E0B"/>
+                        <rect x="0" y="360" width="800" height="100" fill="#431407"/>
+                    </svg>`,
+
+                japan: `
+                    <svg viewBox="0 0 800 460" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="japanSky" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#881337"/>
+                                <stop offset="55%" stop-color="#FB7185"/>
+                                <stop offset="100%" stop-color="#FFE4E6"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="800" height="460" fill="url(#japanSky)"/>
+                        <circle cx="400" cy="190" r="78" fill="#FFF1F2"/>
+                        <!-- Mount Fuji -->
+                        <polygon points="150,360 400,155 650,360" fill="#334155"/>
+                        <polygon points="335,208 400,155 465,208 440,222 418,206 400,224 380,206 360,220" fill="#FFFFFF"/>
+                        <!-- Vermilion Torii Gate -->
+                        <rect x="315" y="245" width="18" height="115" fill="#DC2626"/>
+                        <rect x="467" y="245" width="18" height="115" fill="#DC2626"/>
+                        <path d="M275,235 Q400,252 525,235 L535,222 Q400,238 265,222 Z" fill="#B91C1C"/>
+                        <rect x="295" y="268" width="210" height="12" fill="#DC2626"/>
+                        <rect x="0" y="360" width="800" height="100" fill="#0F172A"/>
+                    </svg>`,
+
+                viking: `
+                    <svg viewBox="0 0 800 460" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="norseSky" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#020617"/>
+                                <stop offset="60%" stop-color="#0F172A"/>
+                                <stop offset="100%" stop-color="#1E3A8A"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="800" height="460" fill="url(#norseSky)"/>
+                        <!-- Aurora Borealis Ribbons -->
+                        <path d="M0,120 Q220,40 440,130 T800,80" fill="none" stroke="#34D399" stroke-width="24" opacity="0.45"/>
+                        <path d="M0,160 Q280,90 520,165 T800,125" fill="none" stroke="#2DD4BF" stroke-width="14" opacity="0.35"/>
+                        <!-- Fjords -->
+                        <polygon points="0,330 190,175 370,330" fill="#1E293B"/>
+                        <polygon points="430,330 630,165 800,330" fill="#1E293B"/>
+                        <!-- Viking Drakkar Longship -->
+                        <path d="M240,325 Q400,375 560,325 L530,355 L270,355 Z" fill="#78350F"/>
+                        <line x1="400" y1="185" x2="400" y2="335" stroke="#451A03" stroke-width="8"/>
+                        <path d="M325,205 Q400,192 475,205 L485,295 Q400,282 315,295 Z" fill="#DC2626"/>
+                        <rect x="0" y="345" width="800" height="115" fill="#0C4A6E"/>
+                    </svg>`,
+
+                incas: `
+                    <svg viewBox="0 0 800 460" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="incaSky" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#0369A1"/>
+                                <stop offset="65%" stop-color="#38BDF8"/>
+                                <stop offset="100%" stop-color="#E0F2FE"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="800" height="460" fill="url(#incaSky)"/>
+                        <!-- Huayna Picchu Peak -->
+                        <polygon points="460,360 605,115 745,360" fill="#15803D"/>
+                        <polygon points="0,360 180,190 380,360" fill="#166534"/>
+                        <!-- Machu Picchu Stone Terraces -->
+                        <polygon points="180,360 260,255 520,255 610,360" fill="#4D7C0F"/>
+                        <rect x="275" y="225" width="75" height="35" fill="#D6D3D1"/>
+                        <polygon points="270,225 312,198 355,225" fill="#78716C"/>
+                        <rect x="385" y="232" width="85" height="32" fill="#E7E5E4"/>
+                        <polygon points="380,232 427,205 475,232" fill="#78716C"/>
+                        <rect x="0" y="360" width="800" height="100" fill="#14532D"/>
+                    </svg>`
+            };
+            return artworks[key] || artworks.egypt;
+        }
+
+        // ============================================================
+        // 2. TRANSLATIONS (OZB / RUS / ENG)
+        // ============================================================
+        const i18n = {
+            uz: {
+                subtitle: "Qadimgi Sivilizatsiyalar Atlasi",
+                quizBtn: "Viktorina",
+                compareBtn: "Taqqoslash",
+                day: "Kun",
+                night: "Tun",
+                heroBadge: "100% ORIGINAL MUZEY ILLYUSTRATSIYALARI VA TARIXIY ARXIV",
+                heroTitle: 'Insoniyat tamadduni va <span class="text-gold-600 dark:text-gold-400">qadimgi sivilizatsiyalar</span> xazinasi',
+                heroDesc: "Qadimgi Misr ehromlaridan tortib So'g'diyona va Baqtriya shaharlarigacha, Bobil osma bog'laridan Rim imperiyasi va Maya tamaddunigacha — barcha buyuk sivilizatsiyalar tarixi, kashfiyotlari va original san'at asarlari.",
+                exploreCta: "Sivilizatsiyalarni o'rganish",
+                startQuizCta: "Bilimingizni sinang",
+                statYears: "Yillik tarixiy davr",
+                statCivs: "Buyuk sivilizatsiya",
+                statOriginal: "Original tasvirlar",
+                featuredTag: "Muzey eksponati",
+                timelineLabel: "Tarixiy davr chegarasi (gacha):",
+                sortLabel: "Saralash tartibi",
+                sortOldest: "Eng qadimgi davrdan boshlab",
+                sortNewest: "Yangi davrdan qadimgiga",
+                sortAlpha: "Alifbo bo'yicha (A-Z)",
+                resetBtn: "Tozalash",
+                catalogHeading: "Qadimgi Sivilizatsiyalar Katalogi",
+                noResults: "Ma'lumot topilmadi",
+                noResultsSub: "Qidiruv so'zini yoki vaqt shkalasini o'zgartirib ko'ring.",
+                footerCopy: "© 2026 ANCIENT WORLD Historical Encyclopedia. Barcha tasvirlar 100% original mualliflik illyustratsiyalari hisoblanadi.",
+                readMore: "Batafsil o'qish",
+                capital: "Poytaxt shaharlari",
+                writing: "Yozuv tizimi",
+                rulers: "Mashhur hukmdorlar",
+                monuments: "Buyuk yodgorliklar",
+                inventions: "Asosiy kashfiyotlar",
+                funFact: "Tarixiy fakt",
+                compareTitle: "Sivilizatsiyalarni Taqqoslash",
+                compareSub: "3 tagacha sivilizatsiyaning yozuvi, davri va kashfiyotlarini solishtiring",
+                emptyCompare: "Taqqoslash ro'yxati bo'sh. Kartochkalardagi '+' tugmasini bosib 3 tagacha sivilizatsiyani tanlang.",
+                quizTitle: "Tarixiy Viktorina",
+                allRegions: "Barcha hududlar",
+                addedCompare: "Taqqoslashga qo'shildi",
+                removedCompare: "Taqqoslashdan olib tashlandi",
+                maxCompare: "Maksimal 3 ta sivilizatsiyani taqqoslash mumkin!"
+            },
+            ru: {
+                subtitle: "Атлас Древних Цивилизаций",
+                quizBtn: "Викторина",
+                compareBtn: "Сравнение",
+                day: "День",
+                night: "Ночь",
+                heroBadge: "100% ОРИГИНАЛЬНЫЕ МУЗЕЙНЫЕ ИЛЛЮСТРАЦИИ И АРХИВ",
+                heroTitle: 'Сокровищница <span class="text-gold-600 dark:text-gold-400">древних цивилизаций</span> и истории человечества',
+                heroDesc: "От пирамид Древнего Египта до городов Согдианы и Бактрии, от Висячих садов Вавилона до Римской империи и цивилизации Майя — полная история, открытия и оригинальные иллюстрации.",
+                exploreCta: "Изучить цивилизации",
+                startQuizCta: "Проверить знания",
+                statYears: "Лет мировой истории",
+                statCivs: "Великих цивилизаций",
+                statOriginal: "Оригинальные арты",
+                featuredTag: "Экспонат дня",
+                timelineLabel: "Исторический рубеж (до):",
+                sortLabel: "Сортировка",
+                sortOldest: "От древнейших к новым",
+                sortNewest: "От поздних к древнейшим",
+                sortAlpha: "По алфавиту (А-Я)",
+                resetBtn: "Сбросить",
+                catalogHeading: "Каталог Древних Цивилизаций",
+                noResults: "Ничего не найдено",
+                noResultsSub: "Попробуйте изменить поисковый запрос или шкалу времени.",
+                footerCopy: "© 2026 ANCIENT WORLD Historical Encyclopedia. Все изображения являются 100% оригинальными авторскими иллюстрациями.",
+                readMore: "Подробнее",
+                capital: "Столицы",
+                writing: "Письменность",
+                rulers: "Великие правители",
+                monuments: "Памятники и чудеса",
+                inventions: "Главные изобретения",
+                funFact: "Исторический факт",
+                compareTitle: "Сравнение Цивилизаций",
+                compareSub: "Сравните письменность, эпоху и достижения до 3 цивилизаций",
+                emptyCompare: "Список сравнения пуст. Нажмите '+' на карточках, чтобы добавить до 3 цивилизаций.",
+                quizTitle: "Историческая Викторина",
+                allRegions: "Все регионы",
+                addedCompare: "Добавлено к сравнению",
+                removedCompare: "Удалено из сравнения",
+                maxCompare: "Можно сравнить максимум 3 цивилизации!"
+            },
+            en: {
+                subtitle: "Atlas of Ancient Civilizations",
+                quizBtn: "History Quiz",
+                compareBtn: "Compare",
+                day: "Day",
+                night: "Night",
+                heroBadge: "100% ORIGINAL MUSEUM ARTWORKS & HISTORICAL ARCHIVE",
+                heroTitle: 'Treasury of <span class="text-gold-600 dark:text-gold-400">ancient civilizations</span> and human heritage',
+                heroDesc: "From the Pyramids of Giza to the Silk Road cities of Sogdiana and Bactria, from Babylon's Hanging Gardens to the Roman Empire and the Maya — complete histories, inventions, and original artwork.",
+                exploreCta: "Explore Civilizations",
+                startQuizCta: "Test Your Knowledge",
+                statYears: "Years of History",
+                statCivs: "Great Civilizations",
+                statOriginal: "Original Artworks",
+                featuredTag: "Featured Exhibit",
+                timelineLabel: "Historical Timeline Cutoff:",
+                sortLabel: "Sort Order",
+                sortOldest: "Oldest to Most Recent",
+                sortNewest: "Most Recent to Oldest",
+                sortAlpha: "Alphabetical (A-Z)",
+                resetBtn: "Reset",
+                catalogHeading: "Ancient Civilizations Catalog",
+                noResults: "No civilizations found",
+                noResultsSub: "Try adjusting your search query or timeline slider.",
+                footerCopy: "© 2026 ANCIENT WORLD Historical Encyclopedia. All illustrations are 100% original custom artworks.",
+                readMore: "Read Dossier",
+                capital: "Capital Cities",
+                writing: "Writing System",
+                rulers: "Notable Rulers",
+                monuments: "Famous Monuments",
+                inventions: "Key Inventions",
+                funFact: "Historical Fact",
+                compareTitle: "Compare Civilizations",
+                compareSub: "Compare writing systems, eras, and achievements of up to 3 civilizations",
+                emptyCompare: "Comparison list is empty. Click '+' on up to 3 cards to compare.",
+                quizTitle: "Ancient History Quiz",
+                allRegions: "All Regions",
+                addedCompare: "Added to comparison",
+                removedCompare: "Removed from comparison",
+                maxCompare: "You can compare up to 3 civilizations at once!"
+            }
+        };
+
+        // ============================================================
+        // 3. COMPREHENSIVE TRILINGUAL CIVILIZATIONS DATABASE
+        // ============================================================
+        const civilizations = [
+            {
+                id: "egypt",
+                artKey: "egypt",
+                startYear: -3150,
+                eraLabel: "3150 BCE — 30 BCE",
+                regionKey: "Middle East & Africa",
+                region: { uz: "Yaqin Sharq va Afrika", ru: "Ближний Восток и Африка", en: "Middle East & Africa" },
+                name: { uz: "Qadimgi Misr Sivilizatsiyasi", ru: "Древний Египет", en: "Ancient Egypt" },
+                tagline: {
+                    uz: "Giza ehromlari, Nil vodiysi va Fir'avnlar saltanati",
+                    ru: "Пирамиды Гизы, долина Нила и царство фараонов",
+                    en: "Pyramids of Giza, the Nile Valley, and Kingdom of Pharaohs"
+                },
+                overview: {
+                    uz: "Qadimgi Misr — Nil daryosi bo'yida 3000 yildan ortiq vaqt davomida gullab-yashnagan insoniyat tarixidagi eng qudratli tamaddunlardan biri. Ular monumental me'morchilik, matematika, tibbiyot va astronomiya sohalarida o'z davridan ancha ilgarilab ketgan.",
+                    ru: "Древний Египет — одна из величайших цивилизаций древности, процветавшая вдоль реки Нил более 3000 лет. Египтяне достигли невероятных высот в архитектуре, медицине, астрономии и математике.",
+                    en: "Ancient Egypt flourished along the Nile River for over three millennia, leaving an enduring legacy of monumental architecture, advanced medicine, geometry, and sacred art."
+                },
+                capital: { uz: "Memfis, Fiva, Aleksandriya", ru: "Мемфис, Фивы, Александрия", en: "Memphis, Thebes, Alexandria" },
+                writing: { uz: "Iyerogliflar va Ieratik yozuv", ru: "Египетские иероглифы", en: "Egyptian Hieroglyphs" },
+                rulers: { uz: "Xufu, Xatshepsut, Tutanxamon, Ramzes II, Kleopatra VII", ru: "Хуфу, Хатшепсут, Тутанхамон, Рамсес II, Клеопатра VII", en: "Khufu, Hatshepsut, Tutankhamun, Ramesses II, Cleopatra VII" },
+                monuments: { uz: "Giza Buyuk Ehromlari, Buyuk Sfinks, Karnak va Luksor ibodatxonalari", ru: "Великие пирамиды Гизы, Большой Сфинкс, храмы Карнака и Луксора", en: "Great Pyramids of Giza, Great Sphinx, Karnak & Luxor Temples" },
+                inventions: { uz: "Papirus qog'ozi, 365 kunlik quyosh taqvimi, jarrohlik asboblari, geometriya", ru: "Папирус, 365-дневный солнечный календарь, хирургия, геометрия", en: "Papyrus paper, 365-day solar calendar, surgical instruments, geometry" },
+                funFact: {
+                    uz: "Buyuk Xufu ehromi 3,800 yil davomida dunyodagi eng baland inson qo'li bilan qurilgan inshoot bo'lib qolgan (146.6 metr).",
+                    ru: "Великая пирамида Хеопса оставалась самым высоким рукотворным сооружением в мире на протяжении 3800 лет (146,6 м).",
+                    en: "The Great Pyramid of Khufu remained the tallest man-made structure on Earth for over 3,800 years at 146.6 meters."
+                }
+            },
+            {
+                id: "mesopotamia",
+                artKey: "mesopotamia",
+                startYear: -3500,
+                eraLabel: "3500 BCE — 539 BCE",
+                regionKey: "Middle East & Africa",
+                region: { uz: "Yaqin Sharq (Ikki daryo oralig'i)", ru: "Ближний Восток (Междуречье)", en: "Middle East (Mesopotamia)" },
+                name: { uz: "Mesopotamiya (Shumer va Bobil)", ru: "Месопотамия (Шумер и Вавилон)", en: "Mesopotamia (Sumer & Babylon)" },
+                tagline: {
+                    uz: "Tamaddun beshigi, mixxat yozuvi va Hammurapi qonunlari",
+                    ru: "Колыбель цивилизации, клинопись и законы Хаммурапи",
+                    en: "Cradle of Civilization, Cuneiform Script, and Hammurabi's Code"
+                },
+                overview: {
+                    uz: "Dajla va Furot daryolari oralig'ida vujudga kelgan Shumer, Akkad, Bobil va Ossuriya davlatlari dunyodagi ilk shahar-davlatlar, yozuv tizimi va yozma qonunlar to'plamini yaratgan.",
+                    ru: "Возникшие между Тигром и Евфратом Шумер, Аккад, Вавилон и Ассирия подарили человечеству первые города, письменность и своды законов.",
+                    en: "Nestled between the Tigris and Euphrates rivers, Sumer, Akkad, Babylon, and Assyria pioneered the world's first cities, writing systems, and codified laws."
+                },
+                capital: { uz: "Ur, Uruk, Bobil, Nineviya", ru: "Ур, Урук, Вавилон, Ниневия", en: "Ur, Uruk, Babylon, Nineveh" },
+                writing: { uz: "Mixxat (Kuneiform) yozuvi", ru: "Клинопись", en: "Cuneiform Script" },
+                rulers: { uz: "Gilgamesh, Sargon Akkadskiy, Hammurapi, Navuxodonosor II", ru: "Гильгамеш, Саргон Аккадский, Хаммурапи, Навуходоносор II", en: "Gilgamesh, Sargon of Akkad, Hammurabi, Nebuchadnezzar II" },
+                monuments: { uz: "Ishtar darvozasi, Ur Zikkurati, Bobil osma bog'lari", ru: "Ворота Иштар, Зиккурат в Уре, Висячие сады Семирамиды", en: "Ishtar Gate, Great Ziggurat of Ur, Hanging Gardens of Babylon" },
+                inventions: { uz: "G'ildirak, 60 sonli sanoq tizimi (soat va minut), ilk yozuv va qonunlar", ru: "Колесо, 60-ричная система счёта (часы и минуты), письменность", en: "The wheel, base-60 time system (60-minute hour), written law codes" },
+                funFact: {
+                    uz: "Biz bugun soatni 60 daqiqaga, aylanani esa 360 darajaga bo'lishimiz aynan shumerliklarning 60 lik sanoq tizimidan meros qolgan.",
+                    ru: "Деление часа на 60 минут и круга на 360 градусов — прямое наследие шумерской шестидесятеричной системы счёта.",
+                    en: "Dividing an hour into 60 minutes and a circle into 360 degrees comes directly from ancient Sumerian base-60 mathematics."
+                }
+            },
+            {
+                id: "central_asia",
+                artKey: "central_asia",
+                startYear: -1000,
+                eraLabel: "1000 BCE — 1500 CE",
+                regionKey: "Central Asia & Silk Road",
+                region: { uz: "Markaziy Osiyo va Ipak yo'li", ru: "Центральная Азия и Шёлковый путь", en: "Central Asia & Silk Road" },
+                name: { uz: "So'g'diyona, Baqtriya va Xorazm", ru: "Согдиана, Бактрия и Хорезм", en: "Sogdiana, Bactria & Khorezm" },
+                tagline: {
+                    uz: "Buyuk Ipak yo'li yuragi, Samarqand, Buxoro va ilm-fan uyg'onishi",
+                    ru: "Сердце Великого Шёлкового пути, Самарканд и эпоха Ренессанса",
+                    en: "Heart of the Silk Road, Samarkand, and the Eastern Renaissance"
+                },
+                overview: {
+                    uz: "Amudaryo va Sirdaryo oralig'idagi Movarounnahr va Xorazm sivilizatsiyalari Sharq va G'arbni bog'lagan Buyuk Ipak yo'lining asosiy markazi bo'lgan. Bu zamindan Al-Xorazmiy, Ibn Sino, Beruniy va Mirzo Ulug'bek kabi buyuk allomalar yetishib chiqqan.",
+                    ru: "Цивилизации Согдианы, Бактрии и Хорезма в междуречье Амударьи и Сырдарьи были главным узлом Великого Шёлкового пути и колыбелью великих учёных: Аль-Хорезми, Ибн Сины, Беруни и Улугбека.",
+                    en: "Centered between the Amu Darya and Syr Darya rivers, Sogdiana, Bactria, and Khorezm anchored the Silk Road and birthed the Islamic Golden Age of science led by Al-Khwarizmi, Avicenna, Al-Biruni, and Ulugh Beg."
+                },
+                capital: { uz: "Afrosiyob (Samarqand), Buxoro, Tuproqqal'a, Baqtra", ru: "Афрасиаб (Самарканд), Бухара, Топрак-кала, Бактра", en: "Afrasiyab (Samarkand), Bukhara, Toprak-Kala, Bactra" },
+                writing: { uz: "So'g'd, Xorazm, O'rxun-Enasoy va Arab yozuvlari", ru: "Согдийское, хорезмийское, орхоно-енисейское письмо", en: "Sogdian, Khwarezmian, Orkhon Runic & Arabic Scripts" },
+                rulers: { uz: "Spitamen, To'maris, Ismoil Somoniy, Amir Temur, Mirzo Ulug'bek", ru: "Спитамен, Томирис, Исмаил Самани, Амир Темур, Мирзо Улугбек", en: "Spitamenes, Tomyris, Ismail Samani, Amir Timur, Ulugh Beg" },
+                monuments: { uz: "Registon ansambli, Ark qal'asi, Ichan-Qal'a, Ulug'bek rasadxonasi", ru: "Ансамбль Регистан, крепость Арк, Ичан-Кала, обсерватория Улугбека", en: "Registan Square, Ark of Bukhara, Itchan Kala, Ulugh Beg Observatory" },
+                inventions: { uz: "Algebra va Algoritm (Al-Xorazmiy), zamonaviy tibbiyot qonunlari (Ibn Sino), aniq yulduzlar jadvali", ru: "Алгебра и алгоритмы (Аль-Хорезми), Канон врачебной науки (Ибн Сина)", en: "Algebra & Algorithms (Al-Khwarizmi), Canon of Medicine (Avicenna), Zij astronomical tables" },
+                funFact: {
+                    uz: "Zamonaviy kompyuter dasturlashidagi 'Algoritm' so'zi buyuk Xorazmlik matematik Muhammad ibn Muso al-Xorazmiy nomidan kelib chiqqan.",
+                    ru: "Слово «Алгоритм» в современной информатике произошло от латинизированного имени великого хорезмского учёного Аль-Хорезми.",
+                    en: "The modern computing term 'Algorithm' derives directly from the name of 9th-century Khwarezmian mathematician Al-Khwarizmi."
+                }
+            },
+            {
+                id: "india",
+                artKey: "india",
+                startYear: -3300,
+                eraLabel: "3300 BCE — 550 CE",
+                regionKey: "East & South Asia",
+                region: { uz: "Janubiy Osiyo", ru: "Южная Азия", en: "South Asia" },
+                name: { uz: "Hind vodiysi va Qadimgi Hindiston", ru: "Индская цивилизация и Древняя Индия", en: "Indus Valley & Ancient India" },
+                tagline: {
+                    uz: "Mohenjo-daro shaharsozligi, nol raqami va shaxmat vatani",
+                    ru: "Градостроительство Мохенджо-Даро, цифра ноль и родина шахмат",
+                    en: "Urban Planning of Mohenjo-daro, the Number Zero, and Birthplace of Chess"
+                },
+                overview: {
+                    uz: "Hind vodiysi (Xarappa va Mohenjo-daro) dunyodagi eng mukammal kanalizatsiya va rejalashtirilgan shaharlarga ega bo'lgan. Keyinchalik Maurya va Gupta imperiyalari davrida matematika, falsafa va san'at yuksak cho'qqiga chiqqan.",
+                    ru: "Индская цивилизация славилась передовой городской планировкой и канализацией. Позднее империи Маурьев и Гуптов стали золотым веком математики, астрономии и философии.",
+                    en: "The Indus Valley Civilization built the world's first planned cities with advanced sanitation. Later, the Maurya and Gupta Empires ushered in India's Golden Age of mathematics and philosophy."
+                },
+                capital: { uz: "Mohenjo-daro, Xarappa, Pataliputra", ru: "Мохенджо-Даро, Хараппа, Паталипутра", en: "Mohenjo-daro, Harappa, Pataliputra" },
+                writing: { uz: "Xarappa belgilari va Sanskrit (Brahmi)", ru: "Индское письмо и санскрит (брахми)", en: "Indus Script & Sanskrit (Brahmi)" },
+                rulers: { uz: "Chandragupta Maurya, Buyuk Ashoka, Samudragupta", ru: "Чандрагупта Маурья, Ашока Великий, Самудрагупта", en: "Chandragupta Maurya, Ashoka the Great, Samudragupta" },
+                monuments: { uz: "Mohenjo-daro Buyuk hammomi, Sanchi Stupasi, Ajanta g'orlari", ru: "Большой бассейн Мохенджо-Даро, ступа в Санчи, пещеры Аджанты", en: "Great Bath of Mohenjo-daro, Great Stupa at Sanchi, Ajanta Caves" },
+                inventions: { uz: "Nol (0) raqami va o'nlik sanoq tizimi, shaxmat (Chaturanga), ayurveda", ru: "Цифра ноль (0) и десятичная система, шахматы (чатуранга), аюрведа", en: "The number zero (0) & decimal system, chess (Chaturanga), Ayurveda" },
+                funFact: {
+                    uz: "Bugun butun dunyo ishlatadigan 0 dan 9 gacha bo'lgan raqamlar tizimi ilk bor Qadimgi Hindiston matematiklari (Aryabxata va Brahmagupta) tomonidan ishlab chiqilgan.",
+                    ru: "Десятичная система счисления с нулём, которой сегодня пользуется весь мир, была впервые разработана древнеиндийскими математиками.",
+                    en: "The modern base-10 numeral system including zero was pioneered by ancient Indian mathematicians Aryabhata and Brahmagupta."
+                }
+            },
+            {
+                id: "china",
+                artKey: "china",
+                startYear: -2070,
+                eraLabel: "2070 BCE — 220 CE",
+                regionKey: "East & South Asia",
+                region: { uz: "Sharqiy Osiyo", ru: "Восточная Азия", en: "East Asia" },
+                name: { uz: "Qadimgi Xitoy Imperiyasi", ru: "Древний Китай", en: "Ancient China" },
+                tagline: {
+                    uz: "Buyuk Xitoy devori, ipak, qog'oz va kompas kashfiyotchilari",
+                    ru: "Великая Китайская стена, шёлк, бумага и изобретение компаса",
+                    en: "The Great Wall, Silk Production, Paper, and the Magnetic Compass"
+                },
+                overview: {
+                    uz: "Xuanxe (Sariq daryo) vodiysida shakllangan Qadimgi Xitoy sivilizatsiyasi Sin va Xan sulolalari davrida yagona buyuk imperiyaga birlashgan. Konfutsiylik falsafasi va to'rtta buyuk ixtiro jahon taraqqiyotini tubdan o'zgartirgan.",
+                    ru: "Зародившись в долине реки Хуанхэ, Древний Китай объединился в могущественную империю при династиях Цинь и Хань, подарив миру конфуцианство и четыре великих изобретения.",
+                    en: "Emerging along the Yellow River, Ancient China unified under the Qin and Han dynasties, shaping East Asian philosophy and transforming global history through its Four Great Inventions."
+                },
+                capital: { uz: "Syan'yan, Chanan (Sian), Loyan", ru: "Сяньян, Чанъань (Сиань), Лоян", en: "Xianyang, Chang'an (Xi'an), Luoyang" },
+                writing: { uz: "Xitoy iyerogliflari (Suyak yozuvlari)", ru: "Китайские иероглифы (цзягувэнь)", en: "Oracle Bone & Classical Chinese Script" },
+                rulers: { uz: "Sin Shixuandi, Xan U-di, Konfutsiy (mutafakkir)", ru: "Цинь Шихуанди, Хань У-ди, Конфуций (философ)", en: "Qin Shi Huang, Emperor Wu of Han, Confucius" },
+                monuments: { uz: "Buyuk Xitoy devori, Terrakota armiyasi, Buyuk kanal", ru: "Великая Китайская стена, Терракотовая армия, Великий канал", en: "Great Wall of China, Terracotta Army, Grand Canal" },
+                inventions: { uz: "Qog'oz, bosma dastgoh, kompas, porox, ipakchilik, seysmograf", ru: "Бумага, книгопечатание, компас, порох, шёлк, сейсмограф", en: "Papermaking, woodblock printing, magnetic compass, gunpowder, silk" },
+                funFact: {
+                    uz: "Imperator Sin Shixuandi maqbarasini qo'riqlovchi 8,000 dan ortiq Terrakota askarlarining har birining yuz tuzilishi mutlaqo bir-biridan farq qiladi.",
+                    ru: "Каждая из более чем 8000 статуй Терракотовой армии в гробнице Цинь Шихуанди обладает уникальными, неповторяющимися чертами лица.",
+                    en: "Every single one of the 8,000+ life-sized Terracotta Warriors guarding Emperor Qin Shi Huang's tomb has unique facial features."
+                }
+            },
+            {
+                id: "greece",
+                artKey: "greece",
+                startYear: -1600,
+                eraLabel: "1600 BCE — 146 BCE",
+                regionKey: "Europe & Mediterranean",
+                region: { uz: "Yevropa va O'rta yer dengizi", ru: "Европа и Средиземноморье", en: "Europe & Mediterranean" },
+                name: { uz: "Qadimgi Yunoniston (Ellada)", ru: "Древняя Греция (Эллада)", en: "Ancient Greece" },
+                tagline: {
+                    uz: "Demokratiya, falsafa, Olimpiya o'yinlari va Parfenon vatani",
+                    ru: "Родина демократии, философии, Олимпийских игр и Парфенона",
+                    en: "Birthplace of Democracy, Philosophy, Olympic Games, and the Parthenon"
+                },
+                overview: {
+                    uz: "Qadimgi Yunoniston G'arb tamaddunining poydevorini qo'ygan. Afina demokratiyasi, Suqrot, Aflotun va Arastu falsafasi, shuningdek Iskandar Zulqarnayn yurishlari ellinistik madaniyatni butun dunyoga yoygan.",
+                    ru: "Древняя Греция заложила фундамент европейской культуры: афинская демократия, философия Сократа, Платона и Аристотеля, театр и Олимпийские игры.",
+                    en: "Ancient Greece laid the intellectual foundation of Western civilization through Athenian democracy, Socratic philosophy, classical drama, and the Olympic Games."
+                },
+                capital: { uz: "Afina, Sparta, Korinf, Fiva", ru: "Афины, Спарта, Коринф, Фивы", en: "Athens, Sparta, Corinth, Thebes" },
+                writing: { uz: "Yunon alifbosi (unli harfli ilk alifbo)", ru: "Греческий алфавит", en: "Greek Alphabet" },
+                rulers: { uz: "Perikl, Leonid I, Iskandar Zulqarnayn (Aleksandr Makedonskiy)", ru: "Перикл, Леонид I, Александр Македонский", en: "Pericles, Leonidas I, Alexander the Great" },
+                monuments: { uz: "Afina Akropoli va Parfenon, Zevs haykali, Delfi ibodatxonasi", ru: "Афинский Акрополь и Парфенон, Статуя Зевса в Олимпии", en: "Acropolis & Parthenon of Athens, Temple of Zeus at Olympia" },
+                inventions: { uz: "Demokratiya, Olimpiya o'yinlari, Pifagor va Arximed qonunlari, teatr", ru: "Демократия, Олимпийские игры, теорема Пифагора, театр", en: "Democracy, Olympic Games, Euclidean geometry, classical theater" },
+                funFact: {
+                    uz: "Yunonlar yaratgan 'Antikitera mexanizmi' (mil. avv. II asr) sayyoralar harakatini hisoblovchi dunyodagi ilk analog kompyuter hisoblanadi.",
+                    ru: "Антикитерский механизм (II век до н.э.) считается первым в мире аналоговым компьютером для расчёта движения небесных тел.",
+                    en: "The 2nd-century BCE Greek Antikythera Mechanism is widely recognized as the world's oldest analog astronomical computer."
+                }
+            },
+            {
+                id: "persia",
+                artKey: "persia",
+                startYear: -550,
+                eraLabel: "550 BCE — 330 BCE",
+                regionKey: "Middle East & Africa",
+                region: { uz: "Yaqin Sharq va Eron tog'ligi", ru: "Ближний Восток и Иранское нагорье", en: "Middle East & Iranian Plateau" },
+                name: { uz: "Ahamoniylar Fors Imperiyasi", ru: "Империя Ахеменидов (Персия)", en: "Achaemenid Persian Empire" },
+                tagline: {
+                    uz: "Persepolis saroylari, Shoh yo'li va ilk inson huquqlari xartiyasi",
+                    ru: "Дворцы Персеполя, Царская дорога и первый указ о правах человека",
+                    en: "Palaces of Persepolis, the Royal Road, and the Cyrus Cylinder"
+                },
+                overview: {
+                    uz: "Buyuk Kir II asos solgan Ahamoniylar imperiyasi o'z davrida uch qit'ani (Osiyo, Afrika va Yevropani) birlashtirgan eng yirik davlat bo'lgan. Ular pochta aloqasi, bag'rikenglik siyosati va muhtasham Persepolis me'morchiligi bilan mashhur.",
+                    ru: "Основанная Киром Великим империя Ахеменидов объединила три континента, создав эффективную почтовую службу, Царскую дорогу и величественный Персеполь.",
+                    en: "Founded by Cyrus the Great, the Achaemenid Empire spanned three continents, renowned for religious tolerance, the Royal Road postal system, and Persepolis."
+                },
+                capital: { uz: "Pasargada, Persepolis, Suza, Bobil", ru: "Пасаргады, Персеполь, Сузы, Вавилон", en: "Pasargadae, Persepolis, Susa, Babylon" },
+                writing: { uz: "Qadimgi fors mixxati va Oromiy yozuvi", ru: "Древнеперсидская клинопись и арамейское письмо", en: "Old Persian Cuneiform & Imperial Aramaic" },
+                rulers: { uz: "Buyuk Kir II, Doro I, Kserks I", ru: "Кир II Великий, Дарий I, Ксеркс I", en: "Cyrus the Great, Darius I, Xerxes I" },
+                monuments: { uz: "Persepolis majmuasi, Kir maqbarasi, Behistun qoyatosh yozuvlari", ru: "Дворцовый комплекс Персеполь, гробница Кира, Бехистунская надпись", en: "Ceremonial Complex of Persepolis, Tomb of Cyrus, Behistun Inscription" },
+                inventions: { uz: "Tezkor pochta tizimi (Shoh yo'li), Qanat yer osti suv kanallari, Kir silindri", ru: "Царская почтовая служба, подземные акведуки кяризы, Цилиндр Кира", en: "Royal Road express courier system, Qanat underground aqueducts, Cyrus Cylinder" },
+                funFact: {
+                    uz: "Miloddan avvalgi 539-yilda yozilgan 'Kir silindri' BMT tomonidan inson huquqlari haqidagi dunyodagi birinchi deklaratsiya sifatida tan olingan.",
+                    ru: "Цилиндр Кира (539 г. до н.э.) признан ООН первой в мировой истории декларацией прав человека.",
+                    en: "The Cyrus Cylinder (539 BCE) is recognized by the United Nations as the world's first charter of human rights."
+                }
+            },
+            {
+                id: "rome",
+                artKey: "rome",
+                startYear: -509,
+                eraLabel: "509 BCE — 476 CE",
+                regionKey: "Europe & Mediterranean",
+                region: { uz: "Yevropa va O'rta yer dengizi", ru: "Европа и Средиземноморье", en: "Europe & Mediterranean" },
+                name: { uz: "Qadimgi Rim Imperiyasi", ru: "Древний Рим и Римская Империя", en: "Ancient Rome & Roman Empire" },
+                tagline: {
+                    uz: "Kolizey, Rim huquqi, muhandislik mo'jizalari va Pax Romana",
+                    ru: "Колизей, римское право, акведуки и эпоха Pax Romana",
+                    en: "The Colosseum, Roman Law, Aqueduct Engineering, and Pax Romana"
+                },
+                overview: {
+                    uz: "Kichik shahar-davlatdan uch qit'ani qamrab olgan imperiyaga aylangan Rim — huquqshunoslik, beton me'morchiligi, yo'l qurilishi va davlat boshqaruvi bo'yicha zamonaviy dunyoga ulkan meros qoldirgan.",
+                    ru: "Пройдя путь от республики до великой империи, Древний Рим подарил миру римское право, бетон, сеть мощёных дорог, акведуки и грандиозный Колизей.",
+                    en: "Evolving from a republic to a transcontinental empire, Rome revolutionized civil engineering with concrete, aqueducts, paved highways, and modern legal systems."
+                },
+                capital: { uz: "Rim, Konstantinopol, Ravenna", ru: "Рим, Константинополь, Равенна", en: "Rome, Constantinople, Ravenna" },
+                writing: { uz: "Lotin alifbosi", ru: "Латинский алфавит", en: "Latin Alphabet" },
+                rulers: { uz: "Yuliy Sezar, Oktavian Avgust, Trayan, Mark Avreliy, Konstantin", ru: "Юлий Цезарь, Октавиан Август, Траян, Марк Аврелий, Константин", en: "Julius Caesar, Augustus, Trajan, Marcus Aurelius, Constantine" },
+                monuments: { uz: "Kolizey amfiteatri, Panteon gumbazi, Rim forumi, Pont-dyu-Gar akveduki", ru: "Колизей, Пантеон, Римский форум, акведук Пон-дю-Гар", en: "The Colosseum, Pantheon Dome, Roman Forum, Pont du Gard Aqueduct" },
+                inventions: { uz: "Suv ostida qotuvchi Rim betoni, arkalar va gumbazlar, Rim huquqi, Yulian taqvimi", ru: "Римский бетон, триумфальные арки, римское право, юлианский календарь", en: "Hydraulic Roman concrete, monumental arches & domes, Civil Law, Julian calendar" },
+                funFact: {
+                    uz: "Rim Panteonining 43.3 metrlik gumbazi armaturasiz betondan qurilgan bo'lib, 1,900 yildan beri dunyodagi eng katta mustahkamlanmagan beton gumbazligicha qolmoqda.",
+                    ru: "Купол римского Пантеона (диаметром 43,3 м) уже почти 2000 лет остаётся самым большим в мире куполом из неармированного бетона.",
+                    en: "The Roman Pantheon's 43.3-meter dome remains the world's largest unreinforced solid concrete dome nearly 2,000 years after completion."
+                }
+            },
+            {
+                id: "maya",
+                artKey: "maya",
+                startYear: -250,
+                eraLabel: "250 BCE — 900 CE",
+                regionKey: "Americas",
+                region: { uz: "Amerika qit'asi (Mezoamerika)", ru: "Америка (Мезоамерика)", en: "The Americas (Mesoamerica)" },
+                name: { uz: "Maya Sivilizatsiyasi", ru: "Цивилизация Майя", en: "Maya Civilization" },
+                tagline: {
+                    uz: "Chichen-Itsa ehromlari, murakkab taqvim va astronomiya ustalari",
+                    ru: "Пирамиды Чичен-Ицы, точнейший календарь и мастера астрономии",
+                    en: "Pyramids of Chichen Itza, Precision Calendars, and Master Astronomers"
+                },
+                overview: {
+                    uz: "Markaziy Amerika changalzorlarida ulkan tosh shaharlar barpo etgan Maya xalqi Amerika qit'asidagi eng mukammal yozuv tizimini yaratgan va Venera sayyorasi hamda Quyosh tutilishlarini soniyasigacha aniqlikda hisoblagan.",
+                    ru: "Построившие величественные каменные города в джунглях Мезоамерики майя создали самую развитую письменность доколумбовой Америки и точнейшие астрономические календари.",
+                    en: "Building soaring limestone cities in the Mesoamerican rainforests, the Maya developed the Americas' most sophisticated writing system and tracked celestial cycles with astonishing precision."
+                },
+                capital: { uz: "Tikal, Palenke, Chichen-Itsa, Kopan", ru: "Тикаль, Паленке, Чичен-Ица, Копан", en: "Tikal, Palenque, Chichen Itza, Copán" },
+                writing: { uz: "Maya iyeroglif yozuvi", ru: "Иероглифическая письменность майя", en: "Maya Hieroglyphic Script" },
+                rulers: { uz: "K'inich Janaab' Pakal, Jasaw Chan K'awiil I", ru: "Кинич Ханааб Пакаль, Хасав Чан Кавиль I", en: "K'inich Janaab' Pakal, Jasaw Chan K'awiil I" },
+                monuments: { uz: "Kukulkan ehromi (Chichen-Itsa), Tikal ibodatxonalari, Palenke saroyi", ru: "Пирамида Кукулькана в Чичен-Ице, храмы Тикаля, дворец в Паленке", en: "El Castillo Pyramid at Chichen Itza, Temples of Tikal, Palace of Palenque" },
+                inventions: { uz: "20 lik sanoq tizimida mustaqil nol (0), 365 kunlik Haab taqvimi, shokolad (kakao)", ru: "Независимое открытие нуля (0), календарь Хааб, культура какао и шоколада", en: "Independent invention of zero (0), Long Count calendar, cacao cultivation" },
+                funFact: {
+                    uz: "Har yili bahorgi va kuzgi tengkunlikda quyosh nuri Chichen-Itsa ehromi zinapoyalarida pastga sudralib tushayotgan ilon soyasini hosil qiladi.",
+                    ru: "В дни весеннего и осеннего равноденствия солнечные лучи создают на лестнице пирамиды Кукулькана иллюзию сползающего пернатого змея.",
+                    en: "During the spring and autumn equinoxes, sunlight casts a shadow along Chichen Itza's staircase resembling a descending feathered serpent."
+                }
+            },
+            {
+                id: "japan",
+                artKey: "japan",
+                startYear: 300,
+                eraLabel: "300 CE — 1185 CE",
+                regionKey: "East & South Asia",
+                region: { uz: "Sharqiy Osiyo", ru: "Восточная Азия", en: "East Asia" },
+                name: { uz: "Qadimgi Yaponiya (Kofun va Xeyan)", ru: "Древняя Япония (Кофун и Хэйан)", en: "Ancient Japan (Kofun & Heian)" },
+                tagline: {
+                    uz: "Kioto saroy madaniyati, samuraylar an'anasi va ilk roman",
+                    ru: "Дворцовая культура Киото, традиции самураев и первый в мире роман",
+                    en: "Kyoto Court Culture, Samurai Heritage, and the World's First Novel"
+                },
+                overview: {
+                    uz: "Asuka, Nara va Xeyan davrlarida Yaponiya o'ziga xos me'morchilik, adabiyot, choy marosimi va samuraylar kodeksi (Busido) poydevorini shakllantirgan. Kioto (Xeyan-kyo) ming yildan ortiq imperatorlik poytaxti bo'lib xizmat qilgan.",
+                    ru: "В эпохи Асука, Нара и Хэйан сформировалась классическая японская культура, архитектура деревянных храмов, каллиграфия и кодекс самураев Бусидо.",
+                    en: "During the Asuka, Nara, and Heian periods, Japan forged its classical aesthetic, wooden temple architecture, calligraphy, and the origins of the samurai warrior class."
+                },
+                capital: { uz: "Nara (Xeydzyo-kyo), Kioto (Xeyan-kyo)", ru: "Нара (Хэйдзё-кё), Киото (Хэйан-кё)", en: "Nara (Heijō-kyō), Kyoto (Heian-kyō)" },
+                writing: { uz: "Kanji, Xiragana va Katakana", ru: "Кандзи, хирагана и катакана", en: "Kanji, Hiragana & Katakana" },
+                rulers: { uz: "Shahzoda Shotoku, Imperator Kammu, Murasaki Shikibu (yozuvchi)", ru: "Принц Сётоку, император Камму, Мурасаки Сикибу", en: "Prince Shōtoku, Emperor Kanmu, Murasaki Shikibu" },
+                monuments: { uz: "Xoryu-dzi ibodatxonasi, Todai-dzi (Buyuk Budda), Itsukushima Torii darvozasi", ru: "Храм Хорю-дзи, Тодай-дзи в Наре, ворота тории Ицукусима", en: "Hōryū-ji Temple, Tōdai-ji Great Buddha, Itsukushima Shrine" },
+                inventions: { uz: "Dunyodagi ilk psixologik roman ('Genji hikoyasi'), seysmik yog'och konstruksiyalar", ru: "Первый в мире роман («Повесть о Гэндзи»), сейсмостойкое зодчество", en: "World's first novel ('The Tale of Genji'), earthquake-resistant pagoda joinery" },
+                funFact: {
+                    uz: "Nara shahridagi Xoryu-dzi ibodatxonasi (607-yil) dunyodagi eng qadimgi saqlanib qolgan yog'och bino hisoblanadi.",
+                    ru: "Храм Хорю-дзи в префектуре Нара (607 год н.э.) является старейшим сохранившимся деревянным сооружением в мире.",
+                    en: "Hōryū-ji Temple in Nara, built in 607 CE, stands as the oldest surviving wooden structure in the world."
+                }
+            },
+            {
+                id: "viking",
+                artKey: "viking",
+                startYear: 793,
+                eraLabel: "793 CE — 1066 CE",
+                regionKey: "Europe & Mediterranean",
+                region: { uz: "Shimoliy Yevropa (Skandinaviya)", ru: "Северная Европа (Скандинавия)", en: "Northern Europe (Scandinavia)" },
+                name: { uz: "Skandinaviya va Vikinglar Davri", ru: "Скандинавия и Эпоха Викингов", en: "Norse & Viking Civilization" },
+                tagline: {
+                    uz: "Drakkar kemalari, shimoliy dengiz sayohatchilari va runa yozuvlari",
+                    ru: "Корабли-драккары, мореплаватели Севера и руническое письмо",
+                    en: "Drakkar Longships, North Atlantic Navigators, and Runic Lore"
+                },
+                overview: {
+                    uz: "Skandinaviyalik dengizchilar va savdogarlar tez suzar drakkar kemalarida Boltiq dengizidan O'rta yer dengizigacha, Islandiya, Grenlandiya va hatto Kolumbdan 500 yil avval Shimoliy Amerikagacha yetib borganlar.",
+                    ru: "Скандинавские мореплаватели на быстроходных драккарах достигли Константинополя, Исландии, Гренландии и Северной Америки за 500 лет до Колумба.",
+                    en: "Norse seafarers and traders navigated from Constantinople to Iceland, Greenland, and North America 500 years before Columbus aboard revolutionary shallow-draft longships."
+                },
+                capital: { uz: "Birka, Xedeby, Trondheim, Upsala", ru: "Бирка, Хедебю, Тронхейм, Уппсала", en: "Birka, Hedeby, Trondheim, Uppsala" },
+                writing: { uz: "Kichik Futhark (Runa yozuvi)", ru: "Младший Футарк (Руны)", en: "Younger Futhark Runes" },
+                rulers: { uz: "Ragnar Lodbrok, Xarald Go'zal Soch, Leyf Eriksson, Knut Buyuk", ru: "Рагнар Лодброк, Харальд Прекрасноволосый, Лейф Эрикссон, Кнуд Великий", en: "Ragnar Lodbrok, Harald Fairhair, Leif Erikson, Cnut the Great" },
+                monuments: { uz: "Oseberg kemasi, Jelling runa toshlari, Borgund yog'och cherkovi", ru: "Осебергская ладья, рунические камни в Еллинге", en: "Oseberg Viking Ship, Jelling Runestones, Borgund Stave Church" },
+                inventions: { uz: "Ikki tomonlama suzuvchi klinker Drakkar kemalari, quyosh toshi (navigatsiya), parlament (Althing)", ru: "Драккары клинкерной обшивки, солнечный камень навигации, парламент Альтинг", en: "Clinker-built Drakkar longships, sunstone navigation, Althing parliament (930 CE)" },
+                funFact: {
+                    uz: "Islandiyada 930-yilda vikinglar asos solgan 'Althing' dunyodagi eng qadimgi uzluksiz faoliyat yuritayotgan milliy parlament hisoblanadi.",
+                    ru: "Основанный викингами в 930 году исландский Альтинг считается старейшим действующим парламентом в мире.",
+                    en: "Founded in 930 CE in Iceland, the Norse Althing is the oldest continuously operating national parliament in the world."
+                }
+            },
+            {
+                id: "incas",
+                artKey: "incas",
+                startYear: 1200,
+                eraLabel: "1200 CE — 1533 CE",
+                regionKey: "Americas",
+                region: { uz: "Janubiy Amerika (And tog'lari)", ru: "Южная Америка (Анды)", en: "South America (Andes Mountains)" },
+                name: { uz: "Inklar Imperiyasi (Tavantinsuyu)", ru: "Империя Инков (Тауантинсуйу)", en: "Inca Empire (Tawantinsuyu)" },
+                tagline: {
+                    uz: "Machu-Pikchu bulutlar shahri, 40,000 km tog' yo'llari va Kipu tugunlari",
+                    ru: "Облачный город Мачу-Пикчу, 40 000 км горных дорог и узелковое письмо кипу",
+                    en: "Cloud City of Machu Picchu, 40,000 km Andean Highway, and Quipu Knots"
+                },
+                overview: {
+                    uz: "And tog'larining 4000 metr balandliklarida ulkan imperiya qurgan inklar ohaksiz bir-biriga millimetr aniqlikda moslashtirilgan zilzilabardosh tosh devorlar va terassali dehqonchilik tizimini yaratgan.",
+                    ru: "Создавшая крупнейшую империю доколумбовой Америки в горах Анд, цивилизация инков прославилась сейсмостойкой каменной кладкой без раствора и сетью дорог в 40 000 км.",
+                    en: "Spanning the high Andes, the Inca built the largest empire in pre-Columbian America, famed for mortarless earthquake-proof masonry and a 40,000 km mountain road network."
+                },
+                capital: { uz: "Kusko (Kechua tilida 'Dunyo kindigi')", ru: "Куско («Пуп Земли» на языке кечуа)", en: "Cusco ('Navel of the World' in Quechua)" },
+                writing: { uz: "Kipu (rangli tugunlar tizimi) va Kechua tili", ru: "Узелковое письмо кипу и язык кечуа", en: "Quipu Knotted Cords & Quechua" },
+                rulers: { uz: "Manko Kapak, Pachakuti, Tupak Inka Yupanki, Ataxualpa", ru: "Манко Капак, Пачакутек, Тупак Инка Юпанки, Атауальпа", en: "Manco Cápac, Pachacuti, Topa Inca Yupanqui, Atahualpa" },
+                monuments: { uz: "Machu-Pikchu, Saksayuaman qal'asi, Korikancha (Quyosh ibodatxonasi)", ru: "Мачу-Пикчу, крепость Саксайуаман, храм Солнца Кориканча", en: "Machu Picchu, Sacsayhuamán Fortress, Coricancha Temple of the Sun" },
+                inventions: { uz: "Zilzilabardosh ohaksiz tosh terish, 40,000 km Qhapaq Ñan yo'llari, osma ko'priklar", ru: "Сейсмостойкая кладка без раствора, дороги Кхапак-Ньян, подвесные мосты", en: "Mortarless ashlar masonry, 40,000 km Qhapaq Ñan road network, woven suspension bridges" },
+                funFact: {
+                    uz: "Inklar qurgan devorlardagi ulkan tosh bloklar shunchalik zich joylashtirilganki, ular orasiga hatto qog'oz varag'ini ham tiqib bo'lmaydi.",
+                    ru: "Каменные блоки в стенах инков подогнаны друг к другу настолько идеально, что между ними невозможно просунуть даже лезвие ножа.",
+                    en: "Inca stone blocks were carved and fitted so tightly without mortar that not even a single sheet of paper can fit between them."
+                }
+            }
+        ];
+
+        // ============================================================
+        // 4. TRILINGUAL HISTORY QUIZ QUESTIONS
+        // ============================================================
+        const quizQuestions = [
+            {
+                q: {
+                    uz: "Zamonaviy informatikadagi 'Algoritm' so'zi qaysi buyuk alloma nomidan kelib chiqqan?",
+                    ru: "От имени какого великого учёного произошло слово «Алгоритм»?",
+                    en: "Which great scholar's name inspired the modern word 'Algorithm'?"
+                },
+                options: {
+                    uz: ["Muhammad al-Xorazmiy", "Arximed", "Pifagor", "Konfutsiy"],
+                    ru: ["Мухаммад аль-Хорезми", "Архимед", "Пифагор", "Конфуций"],
+                    en: ["Muhammad al-Khwarizmi", "Archimedes", "Pythagoras", "Confucius"]
+                },
+                correct: 0
+            },
+            {
+                q: {
+                    uz: "Qaysi sivilizatsiya soatni 60 daqiqaga va aylanani 360 darajaga bo'lish tizimini yaratgan?",
+                    ru: "Какая цивилизация создала 60-ричную систему деления часа на 60 минут?",
+                    en: "Which civilization invented the base-60 system dividing an hour into 60 minutes?"
+                },
+                options: {
+                    uz: ["Qadimgi Rim", "Mesopotamiya (Shumer)", "Maya", "Vikinglar"],
+                    ru: ["Древний Рим", "Месопотамия (Шумер)", "Майя", "Викинги"],
+                    en: ["Ancient Rome", "Mesopotamia (Sumer)", "The Maya", "The Vikings"]
+                },
+                correct: 1
+            },
+            {
+                q: {
+                    uz: "3,800 yil davomida dunyodagi eng baland inson qo'li bilan qurilgan inshoot qaysi edi?",
+                    ru: "Какое сооружение оставалось самым высоким в мире на протяжении 3800 лет?",
+                    en: "Which structure remained the tallest man-made building on Earth for 3,800 years?"
+                },
+                options: {
+                    uz: ["Rim Kolizeyi", "Buyuk Xufu ehromi (Giza)", "Afina Parfenoni", "Machu-Pikchu"],
+                    ru: ["Римский Колизей", "Великая пирамида Хеопса", "Афинский Парфенон", "Мачу-Пикчу"],
+                    en: ["Roman Colosseum", "Great Pyramid of Khufu", "Athens Parthenon", "Machu Picchu"]
+                },
+                correct: 1
+            },
+            {
+                q: {
+                    uz: "Dunyodagi eng qadimgi saqlanib qolgan yog'och bino (Xoryu-dzi ibodatxonasi, 607-yil) qayerda joylashgan?",
+                    ru: "Где находится старейшее сохранившееся деревянное здание в мире (храм Хорю-дзи)?",
+                    en: "Where is the world's oldest surviving wooden building (Hōryū-ji Temple, 607 CE) located?"
+                },
+                options: {
+                    uz: ["Yaponiya (Nara)", "Gretsiya (Afina)", "Peru (Kusko)", "Misr (Fiva)"],
+                    ru: ["Япония (Нара)", "Греция (Афины)", "Перу (Куско)", "Египет (Фивы)"],
+                    en: ["Japan (Nara)", "Greece (Athens)", "Peru (Cusco)", "Egypt (Thebes)"]
+                },
+                correct: 0
+            },
+            {
+                q: {
+                    uz: "BMT tomonidan inson huquqlari haqidagi ilk deklaratsiya deb tan olingan yodgorlik qaysi?",
+                    ru: "Какой артефакт признан ООН первой в истории декларацией прав человека?",
+                    en: "Which artifact is recognized by the UN as the world's first charter of human rights?"
+                },
+                options: {
+                    uz: ["Rozetta toshi", "Kir silindri (Persiya)", "Terrakota armiyasi", "Jelling toshlari"],
+                    ru: ["Розеттский камень", "Цилиндр Кира (Персия)", "Терракотовая армия", "Камни в Еллинге"],
+                    en: ["Rosetta Stone", "Cyrus Cylinder (Persia)", "Terracotta Army", "Jelling Runestones"]
+                },
+                correct: 1
+            }
+        ];
+
+        // ============================================================
+        // 5. STATE & CORE INTERACTIVITY
+        // ============================================================
+        let currentLang = 'uz';
+        let selectedRegion = 'ALL';
+        let searchQuery = '';
+        let timelineCutoff = 1500;
+        let compareIds = [];
+        let quizIndex = 0;
+        let quizScore = 0;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            // Theme init
+            const savedTheme = localStorage.getItem('ancient_theme');
+            if (savedTheme === 'light') {
+                document.documentElement.classList.remove('dark');
+            } else {
+                document.documentElement.classList.add('dark');
+            }
+            updateThemeUI();
+
+            // Render featured Egypt SVG
+            document.getElementById('heroFeaturedSvg').innerHTML = getOriginalArtwork('egypt');
+
+            // Initial language & grid render
+            setLanguage('uz');
+        });
+
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('ancient_theme', isDark ? 'dark' : 'light');
+            updateThemeUI();
+        }
+
+        function updateThemeUI() {
+            const isDark = document.documentElement.classList.contains('dark');
+            const icon = document.getElementById('themeIcon');
+            const text = document.getElementById('themeText');
+            if (isDark) {
+                icon.className = 'fa-solid fa-moon text-sm';
+                text.textContent = i18n[currentLang].night;
+            } else {
+                icon.className = 'fa-solid fa-sun text-sm text-gold-400';
+                text.textContent = i18n[currentLang].day;
+            }
+        }
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+
+            ['uz', 'ru', 'en'].forEach(l => {
+                const btn = document.getElementById(`btn-lang-${l}`);
+                if (l === lang) {
+                    btn.className = 'px-2 sm:px-2.5 py-1 rounded-lg text-xs font-extrabold transition-all bg-gold-500 text-obsidian-950 shadow-sm';
+                } else {
+                    btn.className = 'px-2 sm:px-2.5 py-1 rounded-lg text-xs font-extrabold transition-all text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-white';
+                }
+            });
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (i18n[lang][key]) {
+                    if (key === 'heroTitle') {
+                        el.innerHTML = i18n[lang][key];
+                    } else {
+                        el.textContent = i18n[lang][key];
+                    }
+                }
+            });
+
+            // Update featured card text
+            const egypt = civilizations[0];
+            document.getElementById('heroFeaturedTitle').textContent = egypt.name[lang];
+            document.getElementById('heroFeaturedSub').textContent = egypt.tagline[lang];
+
+            updateThemeUI();
+            renderRegionPills();
+            renderGrid();
+        }
+
+        function renderRegionPills() {
+            const regions = [
+                { key: 'ALL', label: i18n[currentLang].allRegions },
+                { key: 'Middle East & Africa', label: { uz: "Yaqin Sharq va Misr", ru: "Ближний Восток и Египет", en: "Middle East & Egypt" }[currentLang] },
+                { key: 'Central Asia & Silk Road', label: { uz: "Markaziy Osiyo va Ipak yo'li", ru: "Центральная Азия и Шёлковый путь", en: "Central Asia & Silk Road" }[currentLang] },
+                { key: 'Europe & Mediterranean', label: { uz: "Yevropa va O'rta yer dengizi", ru: "Европа и Средиземноморье", en: "Europe & Mediterranean" }[currentLang] },
+                { key: 'East & South Asia', label: { uz: "Sharqiy va Janubiy Osiyo", ru: "Восточная и Южная Азия", en: "East & South Asia" }[currentLang] },
+                { key: 'Americas', label: { uz: "Amerika qit'asi", ru: "Америка", en: "The Americas" }[currentLang] }
+            ];
+
+            document.getElementById('regionPills').innerHTML = regions.map(r => {
+                const active = selectedRegion === r.key;
+                return `
+                    <button onclick="selectRegion('${r.key}')" class="shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+                        active
+                            ? 'bg-gold-500 text-obsidian-950 shadow-md shadow-gold-500/20'
+                            : 'bg-white dark:bg-obsidian-800 hover:bg-parchment-200 dark:hover:bg-stone-800 text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-stone-700'
+                    }">
+                        ${r.label}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectRegion(regionKey) {
+            selectedRegion = regionKey;
+            renderRegionPills();
+            renderGrid();
+        }
+
+        function syncSearch(val) {
+            searchQuery = val.trim().toLowerCase();
+            const dInput = document.getElementById('desktopSearch');
+            const mInput = document.getElementById('mobileSearch');
+            if (dInput && dInput.value !== val) dInput.value = val;
+            if (mInput && mInput.value !== val) mInput.value = val;
+            renderGrid();
+        }
+
+        function updateTimeline(val) {
+            timelineCutoff = Number(val);
+            const display = document.getElementById('timelineDisplay');
+            if (timelineCutoff < 0) {
+                display.textContent = `${Math.abs(timelineCutoff)} BCE`;
+            } else {
+                display.textContent = `${timelineCutoff} CE`;
+            }
+            renderGrid();
+        }
+
+        function resetFilters() {
+            selectedRegion = 'ALL';
+            searchQuery = '';
+            timelineCutoff = 1500;
+            document.getElementById('desktopSearch').value = '';
+            document.getElementById('mobileSearch').value = '';
+            document.getElementById('timelineSlider').value = 1500;
+            document.getElementById('timelineDisplay').textContent = '1500 CE';
+            document.getElementById('sortSelect').value = 'oldest';
+            renderRegionPills();
+            renderGrid();
+        }
+
+        function renderGrid() {
+            const sortVal = document.getElementById('sortSelect').value;
+
+            let list = civilizations.filter(civ => {
+                if (selectedRegion !== 'ALL' && civ.regionKey !== selectedRegion) return false;
+                if (civ.startYear > timelineCutoff) return false;
+                if (searchQuery) {
+                    const blob = `${civ.name.uz} ${civ.name.ru} ${civ.name.en} ${civ.rulers[currentLang]} ${civ.monuments[currentLang]} ${civ.capital[currentLang]}`.toLowerCase();
+                    if (!blob.includes(searchQuery)) return false;
+                }
+                return true;
+            });
+
+            if (sortVal === 'oldest') {
+                list.sort((a, b) => a.startYear - b.startYear);
+            } else if (sortVal === 'newest') {
+                list.sort((a, b) => b.startYear - a.startYear);
+            } else if (sortVal === 'alpha') {
+                list.sort((a, b) => a.name[currentLang].localeCompare(b.name[currentLang]));
+            }
+
+            document.getElementById('civCountBadge').textContent = list.length;
+            const grid = document.getElementById('civGrid');
+            const empty = document.getElementById('emptyState');
+
+            if (list.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+
+            empty.classList.add('hidden');
+            grid.innerHTML = list.map(civ => {
+                const isComp = compareIds.includes(civ.id);
+                return `
+                    <article class="civ-card group bg-white dark:bg-obsidian-800 rounded-3xl border border-stone-200 dark:border-stone-800 overflow-hidden shadow-sm hover:shadow-xl hover:border-gold-500/50 transition-all duration-300 flex flex-col">
+                        <!-- 100% Original SVG Artwork Container -->
+                        <div class="relative h-52 overflow-hidden cursor-pointer civ-artwork-wrapper" onclick="openCivModal('${civ.id}')">
+                            ${getOriginalArtwork(civ.artKey)}
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20 pointer-events-none"></div>
+
+                            <!-- Era Pill -->
+                            <div class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-black/70 backdrop-blur-md text-gold-300 text-xs font-extrabold tracking-wide border border-gold-500/30">
+                                ${civ.eraLabel}
+                            </div>
+
+                            <!-- Compare Toggle Button -->
+                            <button onclick="event.stopPropagation(); toggleCompare('${civ.id}');" class="absolute top-3 right-3 w-8 h-8 rounded-full backdrop-blur-md flex items-center justify-center transition-all ${
+                                isComp ? 'bg-gold-500 text-obsidian-950 shadow-lg' : 'bg-black/60 hover:bg-black text-white'
+                            }" title="Compare">
+                                <i class="fa-solid ${isComp ? 'fa-check' : 'fa-plus'} text-xs"></i>
+                            </button>
+
+                            <!-- Region Label -->
+                            <div class="absolute bottom-3 left-4 right-4 text-xs font-semibold text-stone-200 flex items-center gap-1.5">
+                                <i class="fa-solid fa-location-dot text-gold-400"></i>
+                                <span>${civ.region[currentLang]}</span>
+                            </div>
+                        </div>
+
+                        <!-- Card Text Content -->
+                        <div class="p-5 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 onclick="openCivModal('${civ.id}')" class="cursor-pointer font-display font-bold text-lg sm:text-xl text-stone-900 dark:text-white group-hover:text-gold-600 dark:group-hover:text-gold-400 transition-colors">
+                                    ${civ.name[currentLang]}
+                                </h3>
+                                <p class="font-serif text-xs sm:text-sm text-stone-600 dark:text-stone-300 mt-2 line-clamp-2 leading-relaxed">
+                                    ${civ.overview[currentLang]}
+                                </p>
+                            </div>
+
+                            <!-- Mini Highlights -->
+                            <div class="mt-4 pt-3.5 border-t border-stone-200/80 dark:border-stone-700/80 space-y-1.5 text-xs">
+                                <div class="flex items-start justify-between gap-2">
+                                    <span class="text-stone-400 font-semibold shrink-0">${i18n[currentLang].writing}:</span>
+                                    <span class="text-stone-800 dark:text-stone-200 font-bold text-right line-clamp-1">${civ.writing[currentLang]}</span>
+                                </div>
+                                <div class="flex items-start justify-between gap-2">
+                                    <span class="text-stone-400 font-semibold shrink-0">${i18n[currentLang].capital}:</span>
+                                    <span class="text-stone-800 dark:text-stone-200 font-bold text-right line-clamp-1">${civ.capital[currentLang]}</span>
+                                </div>
+                            </div>
+
+                            <button onclick="openCivModal('${civ.id}')" class="mt-5 w-full py-2.5 rounded-xl bg-parchment-100 hover:bg-gold-500 dark:bg-obsidian-900 dark:hover:bg-gold-500 text-stone-900 hover:text-obsidian-950 dark:text-gold-300 dark:hover:text-obsidian-950 font-extrabold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 border border-stone-200 dark:border-stone-700">
+                                <span>${i18n[currentLang].readMore}</span>
+                                <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // ============================================================
+        // 6. CIVILIZATION MUSEUM DOSSIER MODAL
+        // ============================================================
+        function openCivModal(civId) {
+            const civ = civilizations.find(c => c.id === civId);
+            if (!civ) return;
+            const t = i18n[currentLang];
+            const isComp = compareIds.includes(civ.id);
+
+            document.getElementById('civModalBody').innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    <!-- Left Original Artwork Plate -->
+                    <div class="lg:col-span-5 relative min-h-[260px] bg-obsidian-950 flex flex-col justify-between">
+                        <div class="w-full h-64 lg:h-full civ-artwork-wrapper">
+                            ${getOriginalArtwork(civ.artKey)}
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent pointer-events-none"></div>
+                        <div class="absolute bottom-5 left-5 right-5 text-white">
+                            <span class="inline-block px-2.5 py-1 rounded-md bg-gold-500 text-obsidian-950 text-xs font-extrabold mb-2">${civ.eraLabel}</span>
+                            <h2 class="font-display font-extrabold text-2xl sm:text-3xl leading-tight">${civ.name[currentLang]}</h2>
+                            <p class="text-xs text-gold-300 mt-1 font-semibold">${civ.region[currentLang]}</p>
+                        </div>
+                    </div>
+
+                    <!-- Right Encyclopedic Dossier -->
+                    <div class="lg:col-span-7 p-6 sm:p-8 max-h-[82vh] overflow-y-auto space-y-5">
+                        <p class="font-serif text-sm sm:text-base text-stone-700 dark:text-stone-200 leading-relaxed">
+                            ${civ.overview[currentLang]}
+                        </p>
+
+                        <!-- Fun Fact Highlight Box -->
+                        <div class="p-4 rounded-2xl bg-gold-500/15 border border-gold-500/35">
+                            <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-amber-800 dark:text-gold-300 mb-1">
+                                <i class="fa-solid fa-lightbulb text-gold-500"></i>
+                                <span>${t.funFact}</span>
+                            </div>
+                            <p class="font-serif italic text-xs sm:text-sm text-stone-800 dark:text-stone-100">
+                                "${civ.funFact[currentLang]}"
+                            </p>
+                        </div>
+
+                        <!-- Structured Historical Data -->
+                        <div class="divide-y divide-stone-200 dark:divide-stone-800 text-xs sm:text-sm border-y border-stone-200 dark:border-stone-800">
+                            <div class="py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
+                                <span class="font-bold text-stone-500 dark:text-stone-400">${t.capital}:</span>
+                                <span class="font-bold text-stone-900 dark:text-white sm:text-right">${civ.capital[currentLang]}</span>
+                            </div>
+                            <div class="py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
+                                <span class="font-bold text-stone-500 dark:text-stone-400">${t.writing}:</span>
+                                <span class="font-bold text-stone-900 dark:text-white sm:text-right">${civ.writing[currentLang]}</span>
+                            </div>
+                            <div class="py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
+                                <span class="font-bold text-stone-500 dark:text-stone-400">${t.rulers}:</span>
+                                <span class="font-bold text-stone-900 dark:text-white sm:text-right">${civ.rulers[currentLang]}</span>
+                            </div>
+                            <div class="py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
+                                <span class="font-bold text-stone-500 dark:text-stone-400">${t.monuments}:</span>
+                                <span class="font-bold text-stone-900 dark:text-white sm:text-right">${civ.monuments[currentLang]}</span>
+                            </div>
+                            <div class="py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
+                                <span class="font-bold text-stone-500 dark:text-stone-400">${t.inventions}:</span>
+                                <span class="font-bold text-gold-700 dark:text-gold-300 sm:text-right">${civ.inventions[currentLang]}</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-1 flex items-center gap-3">
+                            <button onclick="toggleCompare('${civ.id}'); openCivModal('${civ.id}');" class="flex-1 py-3 px-4 rounded-xl font-extrabold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 ${
+                                isComp ? 'bg-emerald-600 text-white' : 'bg-gold-500 hover:bg-gold-400 text-obsidian-950'
+                            }">
+                                <i class="fa-solid ${isComp ? 'fa-check' : 'fa-scale-balanced'}"></i>
+                                <span>${t.compareBtn}</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('civModal').classList.remove('hidden');
+        }
+
+        function closeCivModal() {
+            document.getElementById('civModal').classList.add('hidden');
+        }
+
+        // ============================================================
+        // 7. SIDE-BY-SIDE CIVILIZATION COMPARISON
+        // ============================================================
+        function toggleCompare(civId) {
+            const idx = compareIds.indexOf(civId);
+            if (idx === -1) {
+                if (compareIds.length >= 3) {
+                    showToast(i18n[currentLang].maxCompare);
+                    return;
+                }
+                compareIds.push(civId);
+                showToast(i18n[currentLang].addedCompare);
+            } else {
+                compareIds.splice(idx, 1);
+                showToast(i18n[currentLang].removedCompare);
+            }
+            document.getElementById('compareBadge').textContent = `${compareIds.length}/3`;
+            renderGrid();
+        }
+
+        function clearCompare() {
+            compareIds = [];
+            document.getElementById('compareBadge').textContent = '0/3';
+            renderGrid();
+            openCompareModal();
+        }
+
+        function openCompareModal() {
+            const body = document.getElementById('compareModalBody');
+            const t = i18n[currentLang];
+            const items = compareIds.map(id => civilizations.find(c => c.id === id)).filter(Boolean);
+
+            if (items.length === 0) {
+                body.innerHTML = `
+                    <div class="text-center py-12">
+                        <i class="fa-solid fa-scale-balanced text-4xl text-gold-500/50 mb-3"></i>
+                        <p class="text-sm text-stone-500 dark:text-stone-400 max-w-md mx-auto">${t.emptyCompare}</p>
+                    </div>
+                `;
+            } else {
+                body.innerHTML = `
+                    <table class="w-full text-left border-collapse min-w-[600px]">
+                        <thead>
+                            <tr>
+                                <th class="p-3 w-1/4 text-xs uppercase text-stone-400 font-bold">Mezon</th>
+                                ${items.map(c => `
+                                    <th class="p-3 w-1/4 align-top">
+                                        <div class="relative h-28 rounded-xl overflow-hidden mb-2 civ-artwork-wrapper">
+                                            ${getOriginalArtwork(c.artKey)}
+                                            <button onclick="toggleCompare('${c.id}'); openCompareModal();" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-black/75 text-white text-xs flex items-center justify-center hover:bg-rose-600">
+                                                <i class="fa-solid fa-trash"></i>
+                                            </button>
+                                        </div>
+                                        <div class="text-[11px] font-extrabold text-gold-600 dark:text-gold-400">${c.eraLabel}</div>
+                                        <div class="font-display font-bold text-sm sm:text-base text-stone-900 dark:text-white">${c.name[currentLang]}</div>
+                                    </th>
+                                `).join('')}
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-stone-200 dark:divide-stone-800 text-xs sm:text-sm">
+                            <tr>
+                                <td class="p-3 font-bold text-stone-500">${t.capital}</td>
+                                ${items.map(c => `<td class="p-3 font-semibold">${c.capital[currentLang]}</td>`).join('')}
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-bold text-stone-500">${t.writing}</td>
+                                ${items.map(c => `<td class="p-3 font-semibold">${c.writing[currentLang]}</td>`).join('')}
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-bold text-stone-500">${t.rulers}</td>
+                                ${items.map(c => `<td class="p-3">${c.rulers[currentLang]}</td>`).join('')}
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-bold text-stone-500">${t.monuments}</td>
+                                ${items.map(c => `<td class="p-3">${c.monuments[currentLang]}</td>`).join('')}
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-bold text-stone-500">${t.inventions}</td>
+                                ${items.map(c => `<td class="p-3 font-semibold text-gold-700 dark:text-gold-300">${c.inventions[currentLang]}</td>`).join('')}
+                            </tr>
+                        </tbody>
+                    </table>
+                `;
+            }
+            document.getElementById('compareModal').classList.remove('hidden');
+        }
+
+        function closeCompareModal() {
+            document.getElementById('compareModal').classList.add('hidden');
+        }
+
+        // ============================================================
+        // 8. TRILINGUAL INTERACTIVE HISTORY QUIZ
+        // ============================================================
+        function openQuizModal() {
+            quizIndex = 0;
+            quizScore = 0;
+            renderQuizQuestion();
+            document.getElementById('quizModal').classList.remove('hidden');
+        }
+
+        function closeQuizModal() {
+            document.getElementById('quizModal').classList.add('hidden');
+        }
+
+        function renderQuizQuestion() {
+            const body = document.getElementById('quizBody');
+            if (quizIndex >= quizQuestions.length) {
+                const msg = {
+                    uz: `Siz ${quizQuestions.length} ta savoldan ${quizScore} tasiga to'g'ri javob berdingiz!`,
+                    ru: `Вы правильно ответили на ${quizScore} из ${quizQuestions.length} вопросов!`,
+                    en: `You answered ${quizScore} out of ${quizQuestions.length} questions correctly!`
+                }[currentLang];
+
+                body.innerHTML = `
+                    <div class="text-center py-6 space-y-4">
+                        <div class="w-16 h-16 rounded-full bg-gold-500/20 text-gold-500 flex items-center justify-center mx-auto text-3xl">
+                            <i class="fa-solid fa-trophy"></i>
+                        </div>
+                        <h4 class="font-display font-extrabold text-2xl text-stone-900 dark:text-white">${quizScore} / ${quizQuestions.length}</h4>
+                        <p class="text-sm text-stone-600 dark:text-stone-300">${msg}</p>
+                        <button onclick="openQuizModal()" class="px-6 py-2.5 rounded-xl bg-gold-500 text-obsidian-950 font-extrabold text-sm">
+                            <i class="fa-solid fa-rotate-right mr-1"></i> ${i18n[currentLang].startQuizCta}
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            const item = quizQuestions[quizIndex];
+            body.innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center text-xs font-bold text-gold-600 dark:text-gold-400">
+                        <span>${quizIndex + 1} / ${quizQuestions.length}</span>
+                        <span>Score: ${quizScore}</span>
+                    </div>
+                    <h4 class="font-serif font-semibold text-base sm:text-lg text-stone-900 dark:text-white leading-snug">
+                        ${item.q[currentLang]}
+                    </h4>
+                    <div class="space-y-2.5 pt-2">
+                        ${item.options[currentLang].map((opt, idx) => `
+                            <button onclick="answerQuiz(${idx})" class="w-full text-left p-3.5 rounded-xl bg-white dark:bg-obsidian-800 hover:bg-gold-500/20 dark:hover:bg-gold-500/20 border border-stone-200 dark:border-stone-700 hover:border-gold-500 text-xs sm:text-sm font-bold text-stone-800 dark:text-stone-100 transition-all">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function answerQuiz(selectedIdx) {
+            if (selectedIdx === quizQuestions[quizIndex].correct) {
+                quizScore++;
+            }
+            quizIndex++;
+            renderQuizQuestion();
+        }
+
+        // Backdrop & Escape closing
+        window.addEventListener('click', (e) => {
+            if (e.target.id === 'civModal') closeCivModal();
+            if (e.target.id === 'compareModal') closeCompareModal();
+            if (e.target.id === 'quizModal') closeQuizModal();
+        });
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeCivModal();
+                closeCompareModal();
+                closeQuizModal();
+            }
+        });
+
+        let toastTimer;
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            document.getElementById('toastText').textContent = msg;
+            el.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.add('translate-y-20', 'opacity-0'), 2300);
+        }
+    </script>
+</body>
+</html>
